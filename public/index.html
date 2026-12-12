@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Kangleipak Keithel — Browse Direct Farm Produce</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="siteHeader"></header>
+
+<main>
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span> <span data-i18n="hero_badge">Manipur &amp; India · Direct Farm Market · No Login</span></div>
+    <h1 data-i18n="hero_h1">See the real retail price. Keep more of every rupee.</h1>
+    <p data-i18n="hero_sub">Compare village farmgate, Mandi modal price, and final shop retail price — with Manipur hill vs. valley transport costs, road blockages, Meiteilon support, and 1-tap WhatsApp deals.</p>
+    <div class="search">
+      <input id="q" type="search" data-i18n-ph="search_ph" placeholder="Search Hathei chilli, Chak-Hao, Ukhrul, Thoubal…" aria-label="Search produce">
+      <a class="btn" href="#browse" id="goBtn"><span data-ico="search"></span> <span data-i18n="search_btn">Search</span></a>
+    </div>
+  </div>
+
+  <div class="grid" id="statsGrid"></div>
+
+  <div class="h2-row">
+    <span class="ico-pill" data-ico="browse"></span>
+    <h2 id="browse" data-i18n="h_browse">Fresh from farmers</h2>
+  </div>
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div class="chips" id="roadChips"></div>
+  </div>
+  <div class="toolbar">
+    <span class="mut" id="countNote"></span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-outline" id="waBoardBtn"><span data-ico="share"></span> <span data-i18n="wa_board_btn">WhatsApp today’s prices</span></button>
+      <label for="sortSel" style="margin:0" data-i18n="sort_label">Sort:</label>
+      <select id="sortSel" style="width:auto;padding:6px 10px">
+        <option value="featured" data-i18n="sort_featured">Featured &amp; Road Open</option>
+        <option value="price_asc" data-i18n="sort_price_asc">Lowest ₹/kg</option>
+        <option value="qty_desc" data-i18n="sort_qty_desc">Largest Quantity</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="list"></div>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<div class="modal-backdrop" id="dealModal" role="dialog" aria-modal="true" aria-labelledby="dealTitle">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <div>
+        <div id="dealTitle" style="font-size:19px;font-weight:800"></div>
+        <div class="mut" id="dealMeta"></div>
+      </div>
+      <button type="button" class="chip" id="closeModalBtn" aria-label="Close" style="padding:4px 10px">✕</button>
+    </div>
+    <div id="dealBadges" style="margin-top:6px"></div>
+    <label for="dealQty" data-i18n="deal_qty">Order quantity (kg)</label>
+    <input id="dealQty" type="number" min="1">
+    <div class="res" id="dealSummary"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <a class="btn-green" id="waLink" target="_blank" rel="noopener" style="flex:1"><span data-ico="msg"></span> <span data-i18n="deal_wa">WhatsApp</span></a>
+      <a class="btn" id="callLink" style="flex:1"><span data-ico="phone"></span> <span data-i18n="deal_call">Call</span></a>
+      <a class="btn-outline" id="smsLink" style="flex:1;justify-content:center"><span data-ico="sms"></span> <span data-i18n="deal_sms">SMS</span></a>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  let cat = "All";
+  let roadFilter = params.get("filter") === "mine" ? "MINE" : "ALL";
+  let sort = "featured";
+  let q = "";
+  let activeDeal = null;
+
+  function renderStats(){
+    const d = KM.dict(), cors = KM.getCorridors(), all = KM.getAllListings();
+    const open = cors.filter(c => c.status === "OPEN").length;
+    const blocked = cors.filter(c => c.status === "BLOCKED").length;
+    const avgShare = Math.round(KM.CROPS.reduce((s,c) => s + (c.v / c.r) * 100, 0) / KM.CROPS.length);
+    document.getElementById("statsGrid").innerHTML = `
+      <div class="card"><div class="big">${all.length}</div><b>${KM.esc(d.stat_batches_t)}</b><div class="mut">${KM.esc(d.stat_batches_s)}</div></div>
+      <div class="card"><div class="big">${avgShare}% → 72%</div><b>${KM.esc(d.stat_share_t)}</b><div class="mut">${KM.esc(d.stat_share_s)}</div></div>
+      <div class="card"><div class="big">${open}/${cors.length}</div><b>${KM.esc(d.stat_roads_t)}</b><div class="mut">${blocked} ${KM.esc(d.stat_roads_s_pre)}</div></div>
+    `;
+  }
+
+  function renderChips(){
+    const d = KM.dict();
+    const cats = [["All",d.cat_All],["Spices",d.cat_Spices],["Grains",d.cat_Grains],["Fruits",d.cat_Fruits],["Vegetables",d.cat_Vegetables]];
+    document.getElementById("chips").innerHTML = cats.map(([k,lbl]) =>
+      `<button type="button" class="chip ${cat===k?"on":""}" data-cat="${k}">${KM.esc(lbl)}</button>`
+    ).join("");
+    const rf = [["ALL",d.rf_ALL],["OPEN",d.rf_OPEN],["VERIFIED",d.rf_VERIFIED],["MINE",d.rf_MINE]];
+    document.getElementById("roadChips").innerHTML = rf.map(([k,lbl]) =>
+      `<button type="button" class="chip y-on ${roadFilter===k?"on":""}" data-rf="${k}">${KM.esc(lbl)}</button>`
+    ).join("");
+  }
+
+  function renderListings(){
+    const d = KM.dict(), all = KM.getAllListings(), term = q.toLowerCase().trim();
+    let list = all.filter(i => {
+      const mQ = !term ||
+        i.crop.toLowerCase().includes(term) ||
+        (i.cropMni||"").includes(term) ||
+        (i.cropRom||"").toLowerCase().includes(term) ||
+        i.village.toLowerCase().includes(term) ||
+        i.district.toLowerCase().includes(term) ||
+        (i.notes||"").toLowerCase().includes(term);
+      const mC = cat === "All" || i.cat === cat;
+      const mR = roadFilter === "ALL" ||
+        (roadFilter === "OPEN" && i.roadStatus === "OPEN") ||
+        (roadFilter === "VERIFIED" && i.verified) ||
+        (roadFilter === "MINE" && i.mine);
+      return mQ && mC && mR;
+    });
+    if (sort === "price_asc") list.sort((a,b) => a.price - b.price);
+    else if (sort === "qty_desc") list.sort((a,b) => b.qty - a.qty);
+    else list.sort((a,b) => (b.mine - a.mine) || (a.sold - b.sold));
+
+    document.getElementById("countNote").textContent = KM.state.lang === "MNI"
+      ? `${all.length} ꯒꯤ ꯃꯅꯨꯡꯗꯥ ${list.length} ꯎꯠꯂꯤ`
+      : (KM.state.lang === "ROM" ? `Apunba ${all.length} gi manungda ${list.length} utli` : `Showing ${list.length} of ${all.length} batches`);
+
+    const box = document.getElementById("list");
+    if (!list.length){ box.innerHTML = `<div class="card mut">${KM.esc(d.empty_list)}</div>`; return; }
+
+    box.innerHTML = list.map(i => {
+      const rm = KM.ROAD_META[i.roadStatus] || KM.ROAD_META.OPEN;
+      const trLbl = i.terrain === "HILL" ? d.hill_tag : d.valley_tag;
+      const ph = (i.phone || "").replace(/\D/g, ""), waNum = ph.length === 10 ? "91" + ph : ph;
+      const waText = encodeURIComponent(`Kangleipak Keithel: Interested in ${i.crop} (${i.qty}kg @ ₹${i.price}/kg) from ${i.village}, ${i.district}.`);
+      const waUrl = waNum ? `https://wa.me/${waNum}?text=${waText}` : `https://wa.me/?text=${waText}`;
+      return `
+        <div class="card prod" style="${i.sold?"opacity:.7;":""}">
+          <div class="em">${i.emoji}</div>
+          <div class="prod-body">
+            <b>${KM.esc(KM.itemCropName(i))}, ${i.qty} kg</b>
+            <div class="mut">${KM.esc(i.village)}, ${KM.esc(i.district)}</div>
+            <div class="price">${KM.inr(i.price)}/kg</div>
+            <div>
+              <span class="tag ${rm.cls}">${KM.esc(KM.roadLabel(rm))}</span>
+              <span class="tag t-hill">${KM.icon(i.terrain==="HILL"?"mountain":"leaf")} ${KM.esc(trLbl)}</span>
+              ${i.verified ? `<span class="tag t-v">${KM.icon("check")} ${KM.esc(d.verified)}</span>` : ""}
+              ${i.mine ? `<span class="tag t-y">${KM.icon("edit")} ${KM.esc(i.sold ? d.sold : d.yours)}</span>` : ""}
+            </div>
+            ${i.notes ? `<div class="mut" style="margin-top:5px">${KM.esc(i.notes)}</div>` : ""}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button class="sm" type="button" data-deal="${KM.esc(i.id)}">${KM.icon("phone")} ${KM.esc(d.contact_btn)}</button>
+              <a class="btn-outline" style="margin-top:8px" href="${waUrl}" target="_blank" rel="noopener">${KM.icon("msg")} ${KM.esc(d.wa_btn)}</a>
+              ${i.mine ? `<button class="btn-outline" style="margin-top:8px" type="button" data-sold="${KM.esc(i.id)}">${KM.icon(i.sold?"refresh":"check")} ${KM.esc(i.sold ? d.reopen : d.sold)}</button>` : ""}
+              ${i.mine ? `<button class="btn-danger" style="margin-top:8px" type="button" data-del="${KM.esc(i.id)}">${KM.icon("trash")} ${KM.esc(d.del)}</button>` : ""}
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function updateDealSummary(){
+    if (!activeDeal) return;
+    const d = KM.dict();
+    const qty = Math.max(1, Math.min(activeDeal.qty, parseInt(document.getElementById("dealQty").value, 10) || 1));
+    const total = qty * activeDeal.price;
+    document.getElementById("dealSummary").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>${KM.esc(d.deal_total)}</span><b style="font-size:20px;color:var(--g)">${KM.inr(total)}</b>
+      </div>
+      <div class="mut">${qty} kg × ₹${activeDeal.price}/kg · ${KM.esc(activeDeal.corridorName)}</div>`;
+    const msg = `Kangleipak Keithel: Hello ${activeDeal.farmer}, I saw your ${activeDeal.crop} (${activeDeal.qty} kg at ₹${activeDeal.price}/kg in ${activeDeal.village}, ${activeDeal.district}). I want to order ${qty} kg (est. ${KM.inr(total)}).`;
+    const ph = (activeDeal.phone || "").replace(/\D/g, ""), waNum = ph.length === 10 ? "91" + ph : ph;
+    document.getElementById("waLink").href = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    const cl = document.getElementById("callLink"), sl = document.getElementById("smsLink");
+    if (ph.length >= 10){
+      cl.style.display = "inline-flex"; cl.href = `tel:${ph}`;
+      sl.href = `sms:${ph}?body=${encodeURIComponent(msg)}`;
+    } else {
+      cl.style.display = "none";
+      sl.href = `sms:?body=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  function openDealModal(id){
+    const item = KM.getAllListings().find(x => x.id === id);
+    if (!item) return;
+    activeDeal = item;
+    const d = KM.dict();
+    const rm = KM.ROAD_META[item.roadStatus] || KM.ROAD_META.OPEN;
+    const trLbl = item.terrain === "HILL" ? d.hill_tag : d.valley_tag;
+    document.getElementById("dealTitle").textContent = `${item.emoji} ${KM.itemCropName(item)}`;
+    document.getElementById("dealMeta").textContent = `${item.farmer} · ${item.village}, ${item.district} · Max ${item.qty} kg`;
+    document.getElementById("dealBadges").innerHTML = `<span class="tag ${rm.cls}">${KM.esc(KM.roadLabel(rm))}</span> <span class="tag t-hill">${KM.icon(item.terrain==="HILL"?"mountain":"leaf")} ${KM.esc(trLbl)}</span> <span class="tag t-v">${KM.esc(item.corridorName)}</span>`;
+    const dq = document.getElementById("dealQty");
+    dq.max = item.qty;
+    dq.value = Math.min(100, item.qty);
+    updateDealSummary();
+    document.getElementById("dealModal").classList.add("open");
+  }
+
+  function refresh(){ renderStats(); renderChips(); renderListings(); }
+  KM.initShell("browse", refresh);
+  refresh();
+
+  document.getElementById("q").addEventListener("input", e => { q = e.target.value; renderListings(); });
+  document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); document.getElementById("browse").scrollIntoView({ behavior:"smooth" }); }});
+  document.getElementById("goBtn").addEventListener("click", () => { q = document.getElementById("q").value; renderListings(); });
+  document.getElementById("sortSel").addEventListener("change", e => { sort = e.target.value; renderListings(); });
+  document.getElementById("chips").addEventListener("click", e => { const btn = e.target.closest("[data-cat]"); if (btn){ cat = btn.getAttribute("data-cat"); renderChips(); renderListings(); }});
+  document.getElementById("roadChips").addEventListener("click", e => { const btn = e.target.closest("[data-rf]"); if (btn){ roadFilter = btn.getAttribute("data-rf"); renderChips(); renderListings(); }});
+  document.getElementById("waBoardBtn").addEventListener("click", () => {
+    const lines = KM.CROPS.slice(0, 6).map(c => `• ${KM.cropName(c)}: Farm ₹${c.v} | Modal ₹${c.m} | Retail ₹${c.r}/kg (${Math.round(c.v/c.r*100)}% share)`);
+    const roads = KM.getCorridors().map(c => `${c.name}: ${c.status}`).join(" | ");
+    KM.openWhatsAppText(`Kangleipak Keithel Today:\n${lines.join("\n")}\n\nRoads: ${roads}`);
+  });
+  document.getElementById("list").addEventListener("click", e => {
+    const dBtn = e.target.closest("[data-deal]"), sBtn = e.target.closest("[data-sold]"), xBtn = e.target.closest("[data-del]");
+    if (dBtn) openDealModal(dBtn.getAttribute("data-deal"));
+    else if (sBtn){ const sId = sBtn.getAttribute("data-sold"); KM.state.userListings = KM.state.userListings.map(x => x.id === sId ? { ...x, sold: !x.sold } : x); KM.persist(); refresh(); }
+    else if (xBtn){ const xId = xBtn.getAttribute("data-del"); KM.state.userListings = KM.state.userListings.filter(x => x.id !== xId); KM.persist(); refresh(); }
+  });
+  document.getElementById("dealQty").addEventListener("input", updateDealSummary);
+  document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("dealModal").classList.remove("open"));
+  document.getElementById("dealModal").addEventListener("click", e => { if (e.target.id === "dealModal") e.target.classList.remove("open"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("dealModal").classList.remove("open"); });
+})();
+</script>
+</body>
+</html>

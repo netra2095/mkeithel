@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KhetiMarket: Sell Direct, Earn More</title>
+<meta name="claude:search" content="KhetiMarket is a website mockup about agricultural marketing: farmers list produce, buyers browse by crop, a daily price board, a profit calculator, and selling tips on grading, packaging and storage. Green and yellow farm tones. Similar to a farmer-to-buyer marketplace.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f3ea;--card:#fff;--ink:#1e2a1f;--mut:#5d6a5e;--g:#2f7d3b;--g2:#e3f1e2;--y:#f2b134;--line:#ddd7c4;--up:#2e8b3d;--dn:#d64545;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a15;--card:#1f2921;--ink:#eef2ea;--mut:#a3b0a4;--g:#5fbf6d;--g2:#22392a;--line:#334036}}
+:root[data-theme="dark"]{--bg:#141a15;--card:#1f2921;--ink:#eef2ea;--mut:#a3b0a4;--g:#5fbf6d;--g2:#22392a;--line:#334036}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:#2f7d3b;color:#fff;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 16px}
+.logo{font-weight:800;font-size:20px}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:6px 11px;font-weight:600;font-size:14px;border-radius:18px}
+nav a:hover{background:rgba(255,255,255,.2)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,#2f7d3b,#1f5a2b);color:#fff;border-radius:18px;padding:34px 22px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5.5vw,44px);line-height:1.1}
+.hero p{max-width:520px;margin:0 0 18px;opacity:.95}
+.search{display:flex;gap:8px;max-width:520px}
+.search input{flex:1}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;background:var(--y);color:#2b2100}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:30px;font-weight:800;color:var(--g)}
+h2{margin:30px 0 10px;font-size:24px}
+.mut{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:20px;font-weight:600;font-size:14px;cursor:pointer}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.prod{display:flex;gap:12px;align-items:flex-start}
+.em{font-size:38px;background:var(--g2);border-radius:12px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex:none}
+.price{font-weight:800;color:var(--g);font-size:18px}
+.sm{display:inline-block;margin-top:6px;border:0;background:var(--g);color:#fff;padding:6px 12px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);font-size:14px}
+.wrap{overflow-x:auto}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+select,input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.res{background:var(--g2);border-radius:12px;padding:14px;margin-top:12px}
+.tip{border-left:5px solid var(--y)}
+.cta{background:#1f5a2b;color:#fff;border-radius:18px;padding:28px 22px;margin-top:30px;text-align:center}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌾 KhetiMarket</div>
+<nav><a href="#browse">Browse</a><a href="#prices">Prices</a><a href="#calc">Calculator</a><a href="#tips">Selling tips</a><a href="#join">Join</a></nav>
+</header>
+<main>
+
+<div class="hero">
+<h1>Sell your harvest direct. Keep more of the price.</h1>
+<p>Connect with shops, hotels and wholesalers. No middlemen taking the biggest cut.</p>
+<div class="search"><input id="q" placeholder="Search tomato, ginger, rice…" aria-label="Search produce"><a class="btn" href="#browse" id="go">Search</a></div>
+</div>
+
+<div class="grid">
+<div class="card"><div class="big">120+</div><b>Farmers listed</b><div class="mut">Across 14 villages</div></div>
+<div class="card"><div class="big">+22%</div><b>Higher price</b><div class="mut">Average vs. selling to a middleman</div></div>
+<div class="card"><div class="big">45</div><b>Active buyers</b><div class="mut">Shops, hotels, wholesalers</div></div>
+</div>
+
+<h2 id="browse">Fresh from farmers</h2>
+<div class="chips" id="chips"></div>
+<div class="grid" id="list"></div>
+
+<h2 id="prices">Today’s price board</h2>
+<div class="card wrap">
+<table>
+<tr><th>Crop</th><th>Village</th><th>Local mandi</th><th>City market</th><th>Trend</th></tr>
+<tr><td>🍅 Tomato</td><td>₹22</td><td>₹28</td><td>₹34</td><td class="up">▲ 4%</td></tr>
+<tr><td>🥬 Cabbage</td><td>₹12</td><td>₹18</td><td>₹22</td><td class="dn">▼ 2%</td></tr>
+<tr><td>🫚 Ginger</td><td>₹70</td><td>₹90</td><td>₹105</td><td class="up">▲ 6%</td></tr>
+<tr><td>🍍 Pineapple</td><td>₹25</td><td>₹35</td><td>₹42</td><td class="up">▲ 1%</td></tr>
+<tr><td>🌶️ Chilli</td><td>₹60</td><td>₹80</td><td>₹95</td><td class="dn">▼ 3%</td></tr>
+</table>
+<p class="mut" style="margin-bottom:0">Prices per kg. Sample data for the mockup.</p>
+</div>
+
+<h2 id="calc">Which market pays best?</h2>
+<div class="two">
+<div class="card">
+<label for="crop">Crop</label>
+<select id="crop"><option value="Tomato">Tomato</option><option value="Cabbage">Cabbage</option><option value="Ginger">Ginger</option><option value="Pineapple">Pineapple</option></select>
+<label for="qty">Quantity (kg)</label>
+<input id="qty" type="number" value="200" min="1">
+<label for="road">Road to market</label>
+<select id="road"><option value="2,3">Good road</option><option value="4,10">Damaged road</option><option value="7,25">Very poor road</option></select>
+</div>
+<div class="card"><b>Your estimated profit</b><div class="res" id="out"></div></div>
+</div>
+
+<h2 id="tips">Sell smarter: marketing tips</h2>
+<div class="grid">
+<div class="card tip"><b>📦 Grade your produce</b><div class="mut">Sort by size and quality. Graded lots sell at a higher price.</div></div>
+<div class="card tip"><b>🧺 Pack to protect</b><div class="mut">Use crates, not sacks, for soft fruit. Less damage, better price.</div></div>
+<div class="card tip"><b>🕒 Time your harvest</b><div class="mut">Harvest early morning. Reach the market before midday heat.</div></div>
+<div class="card tip"><b>🤝 Sell in groups</b><div class="mut">Pool with neighbours for bigger orders and cheaper transport.</div></div>
+</div>
+
+<div class="cta" id="join"><h2 style="margin:0 0 8px">Ready to sell direct?</h2><p style="margin:0 0 14px;opacity:.95">Create a free farmer profile in two minutes.</p><a class="btn" href="#join">List my produce</a></div>
+</main>
+<footer>KhetiMarket design mockup · Sample data only · 📞 Call · WhatsApp · हिंदी / English</footer>
+<script>
+var items=[["🍅","Tomato","300 kg","Ngaprum village","₹22"],["🫚","Ginger","120 kg","Hill village","₹70"],["🍍","Pineapple","500 kg","East block","₹25"],["🥬","Cabbage","400 kg","North village","₹12"],["🌶️","Chilli","80 kg","Valley village","₹60"],["🍅","Tomato","150 kg","South village","₹24"]];
+var f="All",q="";
+var names=["All","Tomato","Ginger","Pineapple","Cabbage","Chilli"];
+function chips(){document.getElementById("chips").innerHTML=names.map(function(n){return "<button type='button' class='chip"+(n===f?" on":"")+"' data-n='"+n+"'>"+n+"</button>"}).join("")}
+function draw(){var h=items.filter(function(i){return(f==="All"||i[1]===f)&&i[1].toLowerCase().indexOf(q)>-1}).map(function(i){return "<div class='card prod'><div class='em'>"+i[0]+"</div><div><b>"+i[1]+", "+i[2]+"</b><br><span class='mut'>"+i[3]+"</span><br><span class='price'>"+i[4]+"/kg</span><br><button class='sm' type='button'>📞 Contact farmer</button></div></div>"}).join("");
+document.getElementById("list").innerHTML=h||"<div class='card mut'>No produce found.</div>"}
+document.getElementById("chips").addEventListener("click",function(e){var n=e.target.getAttribute("data-n");if(!n)return;f=n;chips();draw()});
+document.getElementById("q").addEventListener("input",function(e){q=e.target.value.toLowerCase().trim();draw()});
+chips();draw();
+var P={Tomato:[22,28,34],Cabbage:[12,18,22],Ginger:[70,90,105],Pineapple:[25,35,42]};
+function calc(){var c=document.getElementById("crop").value,q=+document.getElementById("qty").value||0,r=document.getElementById("road").value.split(","),tc=+r[0],sp=+r[1];
+var m=[["Local mandi",1,0],["City market",2,1.8]];var best=null,rows=m.map(function(x){var g=P[c][x[1]]*q,net=g-g*sp/100-(tc+x[2]*tc)*q;if(!best||net>best.n)best={n:net,l:x[0]};return x[0]+": <b>₹"+Math.round(net).toLocaleString("en-IN")+"</b>"});
+document.getElementById("out").innerHTML=rows.join("<br>")+"<br><b style='font-size:18px'>Best: "+best.l+"</b><div class='mut'>After spoilage ("+sp+"%) and transport.</div>"}
+["crop","qty","road"].forEach(function(i){document.getElementById(i).addEventListener("input",calc)});calc();
+</script>
+</body>
+</html>

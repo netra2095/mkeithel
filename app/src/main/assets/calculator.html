@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Kangleipak Keithel — Retail Share &amp; Hill-Valley Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="siteHeader"></header>
+
+<main>
+  <div class="h2-row" style="margin-top:8px">
+    <span class="ico-pill" data-ico="chart"></span>
+    <h2 data-i18n="h_prices">Real retail prices &amp; farmer’s share</h2>
+  </div>
+  <div class="card wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="th_crop">Crop</th>
+          <th data-i18n="th_village">Farmgate</th>
+          <th data-i18n="th_mandi">Mandi modal</th>
+          <th data-i18n="th_retail">Final retail</th>
+          <th data-i18n="th_share">Farmer share</th>
+          <th data-i18n="th_trend">Trend</th>
+        </tr>
+      </thead>
+      <tbody id="priceBody"></tbody>
+    </table>
+    <p class="mut" style="margin-bottom:0" data-i18n="price_note">Tap any row to inspect the farmer’s exact share of the shop retail price and load it into the transport calculator.</p>
+  </div>
+
+  <div class="card" id="shareInspector" style="margin-top:14px"></div>
+
+  <div class="h2-row">
+    <span class="ico-pill" data-ico="calc"></span>
+    <h2 id="calc" data-i18n="h_calc">Hill vs. Valley transport &amp; profit calculator</h2>
+  </div>
+  <div class="two">
+    <div class="card">
+      <label for="crop" data-i18n="lbl_crop">Crop</label>
+      <select id="crop"></select>
+
+      <label for="qty" data-i18n="lbl_qty">Quantity (kg)</label>
+      <input id="qty" type="number" value="200" min="1" max="100000">
+      <div class="chips" style="margin-top:8px" id="qtyPresets"></div>
+
+      <label for="corridorCalc" data-i18n="lbl_corridor">Manipur Highway Corridor (Hill / Valley)</label>
+      <select id="corridorCalc"></select>
+
+      <label for="road" data-i18n="lbl_road">Road disruption &amp; spoilage</label>
+      <select id="road">
+        <option value="live" data-i18n="road_opt_live">Use Live Corridor Status</option>
+        <option value="OPEN" data-i18n="road_opt_open">Clear highway (3% spoilage)</option>
+        <option value="SLOW" data-i18n="road_opt_slow">Landslide / single-lane convoy (11% spoilage)</option>
+        <option value="BLOCKED" data-i18n="road_opt_blocked">Bandh / road blocked detour (25% spoilage)</option>
+      </select>
+
+      <label for="veh" data-i18n="lbl_veh">Vehicle &amp; terrain mode</label>
+      <select id="veh">
+        <option value="1.0" data-i18n="veh_1">Bolero Pickup (Hill feeder + highway)</option>
+        <option value="0.78" data-i18n="veh_2">407 Mini Truck (Direct valley/highway)</option>
+        <option value="0.62" data-i18n="veh_3">Farmer Group Shared Truck (Lowest cost)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <b data-i18n="calc_est">Net profit after transport &amp; spoilage</b>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-outline" id="waCalcBtn"><span data-ico="msg"></span> <span data-i18n="wa_calc_btn">WhatsApp</span></button>
+          <button type="button" class="btn-outline" id="saveCalcBtn"><span data-ico="save"></span> <span data-i18n="calc_save">Save</span></button>
+        </div>
+      </div>
+      <div class="res" id="out"></div>
+      <div id="hillValleyNote" class="outcome-box" style="margin-top:10px"></div>
+      <div id="savedCalcs" style="margin-top:12px"></div>
+    </div>
+  </div>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<script src="shared.js"></script>
+<script>
+(function(){
+  let selectedCropIdx = 0;
+
+  function renderQtyPresets(){
+    const cur = parseInt(document.getElementById("qty").value, 10) || 0;
+    document.getElementById("qtyPresets").innerHTML = [100,200,500,1000]
+      .map(q => `<button type="button" class="chip ${cur === q ? "on" : ""}" data-qp="${q}">${q} kg</button>`)
+      .join("");
+  }
+
+  function populateDropdowns(){
+    const prevCrop = document.getElementById("crop").value || String(selectedCropIdx);
+    document.getElementById("crop").innerHTML = KM.CROPS
+      .map((c,i) => `<option value="${i}">${c.emoji} ${KM.esc(KM.cropName(c))} (${KM.esc(c.origin)})</option>`)
+      .join("");
+    document.getElementById("crop").value = prevCrop;
+
+    const prevCor = document.getElementById("corridorCalc").value || KM.BASE_CORRIDORS[0].id;
+    document.getElementById("corridorCalc").innerHTML = KM.BASE_CORRIDORS
+      .map(c => `<option value="${c.id}">[${c.terrain}] ${KM.esc(c.name)}</option>`)
+      .join("");
+    document.getElementById("corridorCalc").value = prevCor;
+    renderQtyPresets();
+  }
+
+  function renderPriceBoard(){
+    const d = KM.dict();
+    document.getElementById("priceBody").innerHTML = KM.CROPS.map((c, idx) => {
+      const cls = c.chg >= 0 ? "up" : "dn", arr = c.chg >= 0 ? "▲" : "▼", sharePct = Math.round((c.v / c.r) * 100);
+      const isSel = idx === selectedCropIdx;
+      return `
+        <tr class="pick-row ${isSel ? "active-row" : ""}" data-pick="${idx}">
+          <td><b>${c.emoji} ${KM.esc(KM.cropName(c))}</b> ${isSel ? `<span class="tag t-y">${KM.icon("check")} ${KM.esc(d.selected_badge)}</span>` : ""}<br><span class="mut">${KM.esc(c.tag)}</span></td>
+          <td>₹${c.v}</td>
+          <td style="font-weight:800;color:var(--g)">₹${c.m}</td>
+          <td><b>₹${c.r}</b><br><span class="mut">${KM.esc(c.retailCity)}</span></td>
+          <td><span class="pill-num">${sharePct}%</span></td>
+          <td class="${cls}">${arr} ${Math.abs(c.chg)}%</td>
+        </tr>`;
+    }).join("");
+  }
+
+  function renderShareInspector(){
+    const d = KM.dict(), c = KM.CROPS[selectedCropIdx] || KM.CROPS[0];
+    const farmPct = Math.min(100, Math.round((c.v / c.r) * 100));
+    const midCost = Math.max(0, c.m - c.v);
+    const midPct = Math.min(100 - farmPct, Math.round((midCost / c.r) * 100));
+    const retPct = Math.max(0, 100 - farmPct - midPct);
+    const directNet = Math.round(c.r * 0.72), directPct = Math.round((directNet / c.r) * 100);
+    document.getElementById("shareInspector").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <b>${KM.esc(d.share_title)}</b>
+          <div class="mut">${c.emoji} ${KM.esc(KM.cropName(c))} · ${KM.esc(c.retailCity)}: <b>${KM.inr(c.r)}/kg</b></div>
+        </div>
+        <span class="pill-num">+${KM.inr(directNet - c.v)}/kg ${KM.esc(d.more_than_farm)}</span>
+      </div>
+      <div class="share-bar">
+        <div class="sb-farm" style="width:${farmPct}%"></div>
+        <div class="sb-mid" style="width:${midPct}%"></div>
+        <div class="sb-ret" style="width:${retPct}%"></div>
+      </div>
+      <div class="legend">
+        <span class="lg-item"><span class="lg-sw sb-farm"></span> ${KM.esc(d.share_farm_lbl)}: <b>${KM.inr(c.v)} (${farmPct}%)</b></span>
+        <span class="lg-item"><span class="lg-sw sb-mid"></span> ${KM.esc(d.share_mid_lbl)}: <b>${KM.inr(midCost)} (${midPct}%)</b></span>
+        <span class="lg-item"><span class="lg-sw sb-ret"></span> ${KM.esc(d.share_ret_lbl)}: <b>${KM.inr(c.r - c.m)} (${retPct}%)</b></span>
+      </div>
+      <div class="res" style="margin-top:10px;padding:10px 12px">
+        ${KM.esc(d.share_direct_note)} <b>${farmPct}% (${KM.inr(c.v)}/kg)</b> → <b>${directPct}% (${KM.inr(directNet)}/kg)</b>.
+      </div>`;
+  }
+
+  function computeProfit(){
+    const d = KM.dict();
+    const crop = KM.CROPS[+document.getElementById("crop").value || 0] || KM.CROPS[0];
+    const qty = Math.max(1, Math.min(100000, parseInt(document.getElementById("qty").value, 10) || 100));
+    const cor = KM.getCorridors().find(c => c.id === document.getElementById("corridorCalc").value) || KM.getCorridors()[0];
+    const roadSel = document.getElementById("road").value;
+    const effStatus = roadSel === "live" ? cor.status : roadSel;
+    const rm = KM.ROAD_META[effStatus] || KM.ROAD_META.OPEN;
+    const veh = parseFloat(document.getElementById("veh").value) || 1.0;
+
+    const isHill = cor.terrain === "HILL", terrainMult = isHill ? 1.55 : 1.0;
+    const feederCost = Math.round(cor.feederFee * veh * qty);
+    const localDist = Math.max(15, cor.distKm), cityDist = localDist + 380;
+
+    const farm = { name:d.farmgate, rate:crop.v, dist:0, gross:crop.v * qty, tr:0, sp:0, fee:0, net:crop.v * qty };
+
+    const mGross = crop.m * qty;
+    const mTr = Math.max(qty, Math.round(rm.ratePer100 * (localDist / 100) * terrainMult * veh * qty)) + feederCost;
+    const mSp = Math.round(mGross * ((rm.spoil + (isHill && effStatus !== "OPEN" ? 3 : 0)) / 100));
+    const mFee = Math.round(mGross * 0.025);
+    const mandi = { name:d.imphal_mandi, rate:crop.m, dist:localDist, gross:mGross, tr:mTr, sp:mSp, fee:mFee, net:mGross - mTr - mSp - mFee };
+
+    const directRate = Math.round(crop.r * 0.72), dGross = directRate * qty;
+    const dTr = Math.round(mTr * 1.15), dSp = Math.round(dGross * (rm.spoil / 100));
+    const directShop = { name:d.direct_retail, rate:directRate, dist:localDist + 20, gross:dGross, tr:dTr, sp:dSp, fee:0, net:dGross - dTr - dSp };
+
+    const cityLabel = `${d.city_mandi} (${crop.retailCity.split(" / ")[0]})`;
+    const cGross = crop.c * qty;
+    const cTr = Math.max(qty * 2, Math.round(rm.ratePer100 * (cityDist / 100) * (isHill ? 1.25 : 1.0) * veh * qty)) + feederCost;
+    const cSp = Math.round(cGross * (Math.min(40, rm.spoil * 1.45) / 100));
+    const cFee = Math.round(cGross * 0.025);
+    const city = { name:cityLabel, rate:crop.c, dist:cityDist, gross:cGross, tr:cTr, sp:cSp, fee:cFee, net:cGross - cTr - cSp - cFee };
+
+    const valleyBaselineTr = Math.max(qty, Math.round(KM.ROAD_META.OPEN.ratePer100 * (52 / 100) * veh * qty));
+    const outcomes = [farm, mandi, directShop, city];
+    const best = outcomes.reduce((a,b) => b.net > a.net ? b : a, outcomes[0]);
+    return { crop, qty, cor, rm, effStatus, isHill, mTr, valleyBaselineTr, outcomes, best, gain:best.net - farm.net };
+  }
+
+  function renderProfit(){
+    const d = KM.dict(), res = computeProfit(), trTag = res.isHill ? d.hill_tag : d.valley_tag;
+    const hillExtra = Math.max(0, res.mTr - res.valleyBaselineTr);
+    document.getElementById("out").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <div class="mut">${KM.esc(d.best_market)} · ${KM.esc(trTag)} · ${KM.esc(KM.roadLabel(res.rm))}</div>
+          <b style="font-size:18px;color:var(--g)">${KM.esc(res.best.name)}</b>
+        </div>
+        <b style="font-size:22px;color:var(--g)">${KM.inr(res.best.net)}</b>
+      </div>
+      <div class="mut">+${KM.inr(res.gain)} ${KM.esc(d.more_than_farm)} · ${KM.esc(d.after_spoil)}</div>
+      ${res.outcomes.map(o => `
+        <div class="outcome-box ${o.name === res.best.name ? "best" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <b>${KM.esc(o.name)} ${o.name === res.best.name ? `<span class="tag t-y">${KM.icon("star")} ${KM.esc(d.best_badge)}</span>` : ""} <span class="mut">(₹${o.rate}/kg · ${o.dist} km)</span></b>
+            <b>${KM.inr(o.net)}</b>
+          </div>
+          <div class="mut">${KM.esc(d.gross)} ${KM.inr(o.gross)} · ${KM.esc(d.transport)} -${KM.inr(o.tr)} · ${KM.esc(d.spoilage)} -${KM.inr(o.sp)}${o.fee ? ` · ${KM.esc(d.mandi_fee)} -${KM.inr(o.fee)}` : ""}</div>
+        </div>`).join("")}`;
+
+    const gapText = res.isHill
+      ? d.hv_hill_tpl.replace("{extra}", KM.inr(hillExtra)).replace("{total}", KM.inr(res.mTr)).replace("{base}", KM.inr(res.valleyBaselineTr))
+      : d.hv_val_tpl.replace("{total}", KM.inr(res.mTr));
+    document.getElementById("hillValleyNote").innerHTML = `
+      <b style="font-size:13px">${KM.icon("truck", "km-ico-ink")} ${KM.esc(d.hv_title)}</b>
+      <div class="mut" style="margin-top:4px">${KM.esc(res.cor.name)}: ${KM.esc(gapText)}</div>`;
+  }
+
+  function renderSavedCalcs(){
+    const d = KM.dict(), wrap = document.getElementById("savedCalcs");
+    if (!KM.state.savedCalcs.length){ wrap.innerHTML = `<div class="mut">${KM.esc(d.saved_empty)}</div>`; return; }
+    wrap.innerHTML = `<b style="font-size:13px">${KM.icon("save", "km-ico-ink")} ${KM.esc(d.saved_hdr)}</b>` + KM.state.savedCalcs.map((c,idx) => `
+      <div class="saved-item">
+        <div><b>${KM.esc(c.crop)} · ${c.qty} kg</b><div class="mut">${KM.esc(c.best)} (${KM.esc(c.cor)})</div></div>
+        <div style="display:flex;align-items:center;gap:8px"><b style="color:var(--g)">${KM.inr(c.net)}</b><button type="button" class="btn-danger" aria-label="Delete" data-delcalc="${idx}">${KM.icon("trash")}</button></div>
+      </div>`).join("");
+  }
+
+  function refresh(){ populateDropdowns(); renderPriceBoard(); renderShareInspector(); renderProfit(); renderSavedCalcs(); }
+  KM.initShell("prices", refresh);
+  refresh();
+
+  document.getElementById("priceBody").addEventListener("click", e => {
+    const row = e.target.closest("tr[data-pick]");
+    if (!row) return;
+    selectedCropIdx = parseInt(row.getAttribute("data-pick"), 10) || 0;
+    document.getElementById("crop").value = String(selectedCropIdx);
+    renderPriceBoard(); renderShareInspector(); renderProfit();
+    document.getElementById("shareInspector").scrollIntoView({ behavior:"smooth" });
+  });
+  ["crop","qty","corridorCalc","road","veh"].forEach(id => {
+    const syncAll = () => {
+      if (id === "crop"){ selectedCropIdx = +document.getElementById("crop").value || 0; renderPriceBoard(); renderShareInspector(); }
+      if (id === "qty") renderQtyPresets();
+      renderProfit();
+    };
+    document.getElementById(id).addEventListener("input", syncAll);
+    document.getElementById(id).addEventListener("change", syncAll);
+  });
+  document.getElementById("qtyPresets").addEventListener("click", e => {
+    const btn = e.target.closest("[data-qp]");
+    if (btn){ document.getElementById("qty").value = btn.getAttribute("data-qp"); renderQtyPresets(); renderProfit(); }
+  });
+  document.getElementById("saveCalcBtn").addEventListener("click", () => {
+    const res = computeProfit();
+    KM.state.savedCalcs.unshift({ crop:KM.cropName(res.crop), qty:res.qty, cor:res.cor.name, best:res.best.name, net:res.best.net });
+    KM.state.savedCalcs = KM.state.savedCalcs.slice(0, 8);
+    KM.persist(); renderSavedCalcs();
+  });
+  document.getElementById("savedCalcs").addEventListener("click", e => {
+    const btn = e.target.closest("[data-delcalc]");
+    if (btn){ KM.state.savedCalcs.splice(parseInt(btn.getAttribute("data-delcalc"), 10), 1); KM.persist(); renderSavedCalcs(); }
+  });
+  document.getElementById("waCalcBtn").addEventListener("click", () => {
+    const res = computeProfit();
+    KM.openWhatsAppText(`Kangleipak Keithel Calc: ${res.qty}kg ${KM.cropName(res.crop)} via ${res.cor.name} (${res.effStatus}) -> Best: ${res.best.name} Net ${KM.inr(res.best.net)} (+${KM.inr(res.gain)} vs farmgate).`);
+  });
+})();
+</script>
+</body>
+</html>

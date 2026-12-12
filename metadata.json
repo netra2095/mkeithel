@@ -1,0 +1,6 @@
+{
+  "name": "Kangleipak Keithel",
+  "description": "Manipur & India farmer-to-buyer marketplace with live mandi prices, highway road status, and profit calculator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

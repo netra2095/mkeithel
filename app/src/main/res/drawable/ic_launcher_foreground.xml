@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer subtle cyan road/horizon ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M28,68 C36,78 72,78 80,68" />
+    <!-- Bold stylized Manipur hill leaf & harvest sprout -->
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M54,26 C39,34 32,48 36,61 C43,59 50,53 54,44 C58,53 65,59 72,61 C76,48 69,34 54,26 Z" />
+    <!-- Central glowing stem & harvest grain diamond -->
+    <path
+        android:fillColor="#EAF5EE"
+        android:pathData="M54,42 L59,54 L54,68 L49,54 Z" />
+    <!-- Golden harvest accent dot -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M54,20 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>

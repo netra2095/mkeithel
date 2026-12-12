@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Kangleipak Keithel — Sell Your Harvest Direct</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="siteHeader"></header>
+
+<main>
+  <div class="cta">
+    <h2 style="margin:0 0 8px;display:inline-flex;align-items:center;gap:8px"><span data-ico="edit" class="km-ico-y"></span> <span data-i18n="cta_h2">Ready to sell direct?</span></h2>
+    <p style="margin:0;opacity:.95" data-i18n="cta_p">List your Manipur or Indian farm batch below in under a minute — or send it straight to WhatsApp groups with zero data overhead.</p>
+  </div>
+
+  <div class="card">
+    <div class="tip-hdr" style="margin-bottom:8px"><span class="ico-pill" data-ico="edit"></span><b style="font-size:18px" data-i18n="form_title">Post your harvest listing</b></div>
+    <div class="two">
+      <div>
+        <label for="fc" data-i18n="lbl_crop">Crop</label>
+        <select id="fc"></select>
+
+        <label for="fq" data-i18n="lbl_qty">Quantity (kg)</label>
+        <input id="fq" type="number" value="150" min="1" max="100000">
+
+        <label for="fp" data-i18n="lbl_ask">Asking price per kg (₹)</label>
+        <input id="fp" type="number" value="260" min="1" max="20000">
+        <div class="mut" id="priceHint" style="margin-top:4px;font-weight:600;color:var(--g)"></div>
+      </div>
+      <div>
+        <label for="fv" data-i18n="lbl_village">Village / Locality</label>
+        <input id="fv" data-i18n-ph="fv_ph" placeholder="e.g. Sirarakhong">
+
+        <label for="fd" data-i18n="lbl_district">District</label>
+        <select id="fd"></select>
+
+        <label for="fcor" data-i18n="lbl_fcor">Highway corridor</label>
+        <select id="fcor"></select>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <label for="fph" data-i18n="lbl_phone">Phone / WhatsApp (optional)</label>
+        <input id="fph" type="tel" data-i18n-ph="fph_ph" placeholder="10-digit Indian mobile number">
+      </div>
+      <div>
+        <label for="fnt" data-i18n="lbl_notes">Grade / packing notes (optional)</label>
+        <input id="fnt" data-i18n-ph="fnt_ph" placeholder="e.g. Sun-dried GI batch in 25 kg sacks">
+      </div>
+    </div>
+    <div id="formErr" class="err-msg"></div>
+    <p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="btn-green" id="fb"><span data-ico="check"></span> <span data-i18n="publish_btn">Publish listing</span></button>
+      <button type="button" class="btn-outline" id="waDraftBtn"><span data-ico="share"></span> <span data-i18n="wa_draft_btn">Share draft on WhatsApp</span></button>
+      <a class="ok-msg" id="fm" href="index.html?filter=mine" style="text-decoration:underline"></a>
+    </p>
+  </div>
+
+  <div id="myPostsCard" class="card" style="margin-top:16px;display:none"></div>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<script src="shared.js"></script>
+<script>
+(function(){
+  function populate(){
+    const prevFc = document.getElementById("fc").value || "0";
+    document.getElementById("fc").innerHTML = KM.CROPS
+      .map((c,i) => `<option value="${i}">${c.emoji} ${KM.esc(KM.cropName(c))}</option>`)
+      .join("");
+    document.getElementById("fc").value = prevFc;
+    if (!document.getElementById("fd").options.length){
+      document.getElementById("fd").innerHTML = KM.DISTRICTS.map(d => `<option>${KM.esc(d)}</option>`).join("");
+      document.getElementById("fd").value = "Ukhrul";
+      document.getElementById("fcor").innerHTML = KM.BASE_CORRIDORS.map(c => `<option value="${c.id}">[${c.terrain}] ${KM.esc(c.name)}</option>`).join("");
+      document.getElementById("fcor").value = KM.DISTRICT_CORRIDOR["Ukhrul"] || KM.BASE_CORRIDORS[0].id;
+    }
+  }
+
+  function updatePriceHint(){
+    const crop = KM.CROPS[+document.getElementById("fc").value || 0] || KM.CROPS[0];
+    const p = parseInt(document.getElementById("fp").value, 10) || 0, el = document.getElementById("priceHint");
+    if (p <= 0){ el.textContent = `Mandi Modal: ₹${crop.m}/kg · Retail: ₹${crop.r}/kg`; return; }
+    const share = Math.round((p / crop.r) * 100), d = crop.m - p;
+    if (KM.state.lang === "MNI"){
+      el.textContent = d >= 0 ? `ꯃꯟꯗꯤ ꯃꯣꯗꯦꯜ (₹${crop.m}/kg) ꯗꯒꯤ ₹${d} ꯍꯟꯊꯩ · ꯔꯤꯇꯦꯜ (₹${crop.r}/kg) ꯒꯤ ${share}%` : `ꯃꯟꯗꯤ ꯃꯣꯗꯦꯜ (₹${crop.m}/kg) ꯗꯒꯤ ₹${-d} ꯍꯦꯜꯂꯤ · ꯔꯤꯇꯦꯜ (₹${crop.r}/kg) ꯒꯤ ${share}%`;
+    } else if (KM.state.lang === "ROM"){
+      el.textContent = d >= 0 ? `Mandi Modal (₹${crop.m}/kg) dagi ₹${d} nemmi · Retail (₹${crop.r}/kg) gi ${share}%` : `Mandi Modal (₹${crop.m}/kg) dagi ₹${-d} helli · Retail (₹${crop.r}/kg) gi ${share}%`;
+    } else {
+      el.textContent = d >= 0 ? `₹${d}/kg below Mandi Modal (₹${crop.m}/kg) · ${share}% of Retail (₹${crop.r}/kg)` : `₹${-d}/kg above Mandi Modal (₹${crop.m}/kg) · ${share}% of Retail (₹${crop.r}/kg)`;
+    }
+  }
+
+  function renderMyPosts(){
+    const d = KM.dict(), box = document.getElementById("myPostsCard");
+    if (!KM.state.userListings.length){ box.style.display = "none"; return; }
+    box.style.display = "block";
+    box.innerHTML = `<div class="tip-hdr" style="margin-bottom:8px"><span class="ico-pill" data-ico="browse"></span><b>${KM.esc(d.my_posts_hdr)} (${KM.state.userListings.length})</b></div>` +
+      KM.state.userListings.map(i => `
+        <div class="saved-item">
+          <div>
+            <b>${i.emoji} ${KM.esc(KM.itemCropName(i))} · ${i.qty} kg · ${KM.inr(i.price)}/kg</b>
+            <div class="mut">${KM.esc(i.village)}, ${KM.esc(i.district)}${i.notes ? " · " + KM.esc(i.notes) : ""}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn-outline" data-mysold="${KM.esc(i.id)}">${KM.icon(i.sold?"refresh":"check")} ${KM.esc(i.sold ? d.reopen : d.sold)}</button>
+            <button type="button" class="btn-danger" aria-label="Delete" data-mydel="${KM.esc(i.id)}">${KM.icon("trash")}</button>
+          </div>
+        </div>`).join("");
+    box.querySelectorAll("[data-ico]").forEach(el => { el.innerHTML = KM.icon(el.getAttribute("data-ico"), "km-ico-y"); });
+  }
+
+  function refresh(){ populate(); updatePriceHint(); renderMyPosts(); }
+  KM.initShell("sell", refresh);
+  refresh();
+
+  document.getElementById("fc").addEventListener("change", () => {
+    const c = KM.CROPS[+document.getElementById("fc").value || 0] || KM.CROPS[0];
+    document.getElementById("fp").value = c.v;
+    updatePriceHint();
+  });
+  document.getElementById("fd").addEventListener("change", () => {
+    const dist = document.getElementById("fd").value;
+    if (KM.DISTRICT_CORRIDOR[dist]) document.getElementById("fcor").value = KM.DISTRICT_CORRIDOR[dist];
+  });
+  document.getElementById("fp").addEventListener("input", updatePriceHint);
+
+  document.getElementById("waDraftBtn").addEventListener("click", () => {
+    const crop = KM.CROPS[+document.getElementById("fc").value || 0] || KM.CROPS[0];
+    const qty = document.getElementById("fq").value || "150", price = document.getElementById("fp").value || crop.v;
+    const village = document.getElementById("fv").value.trim() || "Manipur", district = document.getElementById("fd").value, ph = document.getElementById("fph").value.trim();
+    KM.openWhatsAppText(`Kangleipak Keithel Direct Harvest:\n${KM.cropName(crop)} — ${qty} kg @ ₹${price}/kg\nLocation: ${village}, ${district}\nMandi Modal: ₹${crop.m}/kg | Retail: ₹${crop.r}/kg${ph ? `\nCall/WhatsApp: ${ph}` : ""}`);
+  });
+
+  document.getElementById("fb").addEventListener("click", () => {
+    const d = KM.dict(), crop = KM.CROPS[+document.getElementById("fc").value || 0] || KM.CROPS[0];
+    const qty = parseInt(document.getElementById("fq").value, 10), price = parseInt(document.getElementById("fp").value, 10);
+    const village = document.getElementById("fv").value.trim(), district = document.getElementById("fd").value;
+    const corridorId = document.getElementById("fcor").value, rawPhone = document.getElementById("fph").value.trim(), notes = document.getElementById("fnt").value.trim();
+    const digits = rawPhone.replace(/\D/g, "");
+    const err = document.getElementById("formErr");
+    if (!qty || qty < 1 || qty > 100000){ err.textContent = d.err_qty; return; }
+    if (!price || price < 1 || price > 20000){ err.textContent = d.err_price; return; }
+    if (village.length < 2){ err.textContent = d.err_village; return; }
+    if (rawPhone && digits.length !== 10 && digits.length !== 12){ err.textContent = d.err_phone; return; }
+    err.textContent = "";
+
+    KM.state.userListings.unshift({
+      id:"u_"+Date.now(), crop:crop.name, cropMni:crop.nameMni, cropRom:crop.nameRom, cat:crop.cat, emoji:crop.emoji,
+      qty, price, village, district, corridorId,
+      farmer: KM.state.lang === "MNI" ? "ꯅꯍꯥꯛ (ꯂꯧꯃꯤ)" : (KM.state.lang === "ROM" ? "Nahak (Loumi)" : "You (Farmer)"),
+      phone: digits.slice(-10), notes, verified:true, mine:true, sold:false
+    });
+    KM.persist();
+    document.getElementById("fv").value = ""; document.getElementById("fnt").value = "";
+    document.getElementById("fm").textContent = d.published_msg;
+    renderMyPosts();
+  });
+
+  document.getElementById("myPostsCard").addEventListener("click", e => {
+    const sBtn = e.target.closest("[data-mysold]"), dBtn = e.target.closest("[data-mydel]");
+    if (sBtn){
+      const id = sBtn.getAttribute("data-mysold");
+      KM.state.userListings = KM.state.userListings.map(x => x.id === id ? { ...x, sold: !x.sold } : x);
+      KM.persist(); renderMyPosts();
+    } else if (dBtn){
+      const id = dBtn.getAttribute("data-mydel");
+      KM.state.userListings = KM.state.userListings.filter(x => x.id !== id);
+      KM.persist(); renderMyPosts();
+    }
+  });
+})();
+</script>
+</body>
+</html>

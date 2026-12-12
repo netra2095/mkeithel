@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>KhetiMarket Manipur — Direct Farm Prices, Roads &amp; Mandi Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{
+  font-family:"Noto Sans Meetei Mayek";
+  src:local("Noto Sans Meetei Mayek"),
+      url("fonts/noto_sans_meetei_mayek.ttf") format("truetype"),
+      url("https://fonts.gstatic.com/s/notosansmeeteimayek/v20/HTxAL3QyKieByqY9eZPFweO0be7M21uSphSdhqILnmrRfJ8t_1TJ_sTR7vw.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --bg:#f6f3ea;
+  --card:#ffffff;
+  --ink:#1e2a1f;
+  --mut:#5d6a5e;
+  --g:#2f7d3b;
+  --g-dark:#1f5a2b;
+  --g2:#e3f1e2;
+  --y:#f2b134;
+  --y-ink:#2b2100;
+  --line:#ddd7c4;
+  --up:#2e8b3d;
+  --sl:#a16207;
+  --dn:#d64545;
+  --hdr:#2f7d3b;
+  --bar-mid:#3b82f6;
+  --bar-ret:#f59e0b;
+  box-sizing:border-box;
+}
+:root[data-theme="dark"]{
+  --bg:#141a15;
+  --card:#1f2921;
+  --ink:#eef2ea;
+  --mut:#a3b0a4;
+  --g:#5fbf6d;
+  --g-dark:#1a3a22;
+  --g2:#22392a;
+  --y:#f2b134;
+  --y-ink:#241b00;
+  --line:#334036;
+  --up:#5fbf6d;
+  --sl:#facc15;
+  --dn:#fb7185;
+  --hdr:#1b4724;
+  --bar-mid:#60a5fa;
+  --bar-ret:#fbbf24;
+}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Meetei Mayek",sans-serif;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px);
+}
+header{
+  position:sticky;
+  top:0;
+  background:var(--hdr);
+  color:#fff;
+  z-index:20;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  padding:10px 14px;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:6px}
+.hdr-right{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:5px 9px;
+  font-weight:600;
+  font-size:13px;
+  border-radius:16px;
+}
+nav a:hover{background:rgba(255,255,255,.2)}
+.hdr-btn{
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border-radius:14px;
+  padding:5px 9px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.hdr-btn.active{background:var(--y);color:var(--y-ink);border-color:var(--y)}
+.lite-banner{
+  display:none;
+  background:var(--g2);
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+  padding:8px 14px;
+  font-size:12px;
+  font-weight:600;
+  text-align:center;
+}
+body.low-data .lite-banner{display:block}
+body.low-data .hero{background:var(--g-dark);box-shadow:none;padding:18px 14px}
+body.low-data .card{box-shadow:none;padding:12px;border-radius:8px}
+body.low-data .em{display:none}
+body.low-data .cta{padding:16px 14px}
+body.low-data *{transition:none !important;animation:none !important}
+main{max-width:1020px;margin:0 auto;padding:14px}
+.hero{
+  background:linear-gradient(135deg,#2f7d3b,#1f5a2b);
+  color:#fff;
+  border-radius:18px;
+  padding:28px 20px;
+  box-shadow:0 8px 24px rgba(31,90,43,.22);
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--y);display:inline-block}
+.hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,40px);line-height:1.15}
+.hero p{max-width:600px;margin:0 0 16px;opacity:.95}
+.search{display:flex;gap:8px;max-width:560px}
+.search input{flex:1;background:#fff;color:#1e2a1f;border-color:transparent}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  text-decoration:none;
+  background:var(--y);
+  color:var(--y-ink);
+  white-space:nowrap;
+}
+.btn-green{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:0;
+  border-radius:12px;
+  padding:10px 16px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  background:var(--g);
+  color:#fff;
+  text-decoration:none;
+}
+.btn-outline{
+  border:1px solid var(--g);
+  background:transparent;
+  color:var(--g);
+  border-radius:10px;
+  padding:6px 10px;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.btn-danger{
+  border:1px solid var(--dn);
+  background:transparent;
+  color:var(--dn);
+  border-radius:10px;
+  padding:6px 10px;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:27px;font-weight:800;color:var(--g);line-height:1.15}
+h2{margin:30px 0 10px;font-size:22px}
+.mut{color:var(--mut);font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  padding:7px 13px;
+  border-radius:20px;
+  font-weight:600;
+  font-size:13px;
+  cursor:pointer;
+}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.chip.y-on.on{background:var(--y);color:var(--y-ink);border-color:var(--y)}
+.prod{display:flex;gap:12px;align-items:flex-start}
+.em{
+  font-size:32px;
+  background:var(--g2);
+  border-radius:12px;
+  width:56px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.prod-body{flex:1;min-width:0}
+.price{font-weight:800;color:var(--g);font-size:18px}
+.sm{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-top:8px;
+  border:0;
+  background:var(--g);
+  color:#fff;
+  padding:7px 11px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+  text-decoration:none;
+}
+.tag{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:10px;
+  margin:4px 4px 0 0;
+}
+.t-ok{background:rgba(46,139,61,.14);color:var(--up)}
+.t-sl{background:rgba(242,177,52,.22);color:var(--sl)}
+.t-bl{background:rgba(214,69,69,.15);color:var(--dn)}
+.t-v{background:var(--g2);color:var(--g)}
+.t-hill{background:rgba(161,98,7,.16);color:var(--sl)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--mut);font-weight:700;white-space:nowrap}
+tr.pick-row{cursor:pointer}
+tr.pick-row:hover,tr.pick-row.active-row{background:var(--g2)}
+.wrap{overflow-x:auto}
+.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+select,input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font:inherit;
+}
+.res{background:var(--g2);border-radius:12px;padding:14px;margin-top:10px}
+.outcome-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  margin-top:8px;
+}
+.outcome-box.best{border:2px solid var(--g)}
+.share-bar{
+  display:flex;
+  height:14px;
+  border-radius:9px;
+  overflow:hidden;
+  margin:10px 0 8px;
+  background:var(--line);
+}
+.sb-farm{background:var(--g)}
+.sb-mid{background:var(--bar-mid)}
+.sb-ret{background:var(--bar-ret)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px;margin-top:6px}
+.lg-item{display:inline-flex;align-items:center;gap:5px}
+.lg-sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pill-num{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:8px;
+  background:var(--g2);
+  color:var(--g);
+  font-weight:800;
+  font-size:12px;
+}
+.road-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.road-row:last-child{border-bottom:0}
+.tip{border-left:5px solid var(--y)}
+.step-num{
+  display:inline-flex;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--g);
+  color:#fff;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:800;
+  margin-right:6px;
+}
+.cta{
+  background:var(--g-dark);
+  color:#fff;
+  border-radius:18px;
+  padding:26px 20px;
+  margin-top:28px;
+  text-align:center;
+}
+.err-msg{color:var(--dn);font-size:13px;font-weight:700;margin-top:8px}
+.ok-msg{color:var(--up);font-size:13px;font-weight:700}
+.saved-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+}
+.saved-item:last-child{border-bottom:0}
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  width:100%;
+  max-width:460px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 36px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌾 KhetiMarket</div>
+  <nav>
+    <a href="#browse" data-i18n="nav_browse">Browse</a>
+    <a href="#prices" data-i18n="nav_prices">Prices &amp; Share</a>
+    <a href="#calc" data-i18n="nav_calc">Hill-Valley Calc</a>
+    <a href="#roads" data-i18n="nav_roads">Roads</a>
+    <a href="#mandi-guide" data-i18n="nav_guide">Mandi Guide</a>
+    <a href="#join" data-i18n="nav_join">Sell</a>
+  </nav>
+  <div class="hdr-right">
+    <button type="button" class="hdr-btn" id="liteBtn" title="Low-Data 2G Mode">📶 2G Lite</button>
+    <button type="button" class="hdr-btn" id="langBtn">ꯃꯩꯇꯩ ꯃꯌꯦꯛ</button>
+    <button type="button" class="hdr-btn" id="themeBtn">🌙 Dark</button>
+  </div>
+</header>
+
+<div class="lite-banner" id="liteBanner" data-i18n="lite_banner">
+  📶 Low-Data 2G Mode active — zero external images, ultra-light offline layout, 1-tap WhatsApp &amp; SMS text sharing.
+</div>
+
+<main>
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span> <span data-i18n="hero_badge">Manipur &amp; India · Retail Share + Hill/Valley Roads · No Login</span></div>
+    <h1 id="heroH1">See the real retail price. Keep more of every rupee.</h1>
+    <p data-i18n="hero_sub">Compare village farmgate, Mandi modal price, and final shop retail price — with Manipur hill vs. valley transport costs, road blockages, Meiteilon support, and 1-tap WhatsApp deals.</p>
+    <div class="search">
+      <input id="q" placeholder="Search Hathei chilli, Chak-Hao, Ukhrul, Thoubal…" aria-label="Search produce">
+      <a class="btn" href="#browse" id="go" data-i18n="search_btn">Search</a>
+    </div>
+  </div>
+
+  <div class="grid" id="statsGrid"></div>
+
+  <h2 id="browse" data-i18n="h_browse">Fresh from farmers</h2>
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div class="chips" id="roadChips"></div>
+  </div>
+  <div class="toolbar">
+    <span class="mut" id="countNote"></span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-outline" id="waBoardBtn" data-i18n="wa_board_btn">📤 WhatsApp today’s prices</button>
+      <label for="sortSel" style="margin:0" data-i18n="sort_label">Sort:</label>
+      <select id="sortSel" style="width:auto;padding:6px 10px">
+        <option value="featured" data-i18n="sort_featured">Featured &amp; Road Open</option>
+        <option value="price_asc" data-i18n="sort_price_asc">Lowest ₹/kg</option>
+        <option value="qty_desc" data-i18n="sort_qty_desc">Largest Quantity</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="list"></div>
+
+  <h2 id="prices" data-i18n="h_prices">Real retail prices &amp; farmer’s share</h2>
+  <div class="card wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="th_crop">Crop</th>
+          <th data-i18n="th_village">Farmgate</th>
+          <th data-i18n="th_mandi">Mandi modal</th>
+          <th data-i18n="th_retail">Final retail</th>
+          <th data-i18n="th_share">Farmer share</th>
+          <th data-i18n="th_trend">Trend</th>
+        </tr>
+      </thead>
+      <tbody id="priceBody"></tbody>
+    </table>
+    <p class="mut" style="margin-bottom:0" data-i18n="price_note">Tap any row to inspect the farmer’s exact share of the shop retail price and load it into the transport calculator.</p>
+  </div>
+
+  <div class="card" id="shareInspector" style="margin-top:14px"></div>
+
+  <h2 id="calc" data-i18n="h_calc">Hill vs. Valley transport &amp; profit calculator</h2>
+  <div class="two">
+    <div class="card">
+      <label for="crop" data-i18n="lbl_crop">Crop</label>
+      <select id="crop"></select>
+
+      <label for="qty" data-i18n="lbl_qty">Quantity (kg)</label>
+      <input id="qty" type="number" value="200" min="1" max="100000">
+      <div class="chips" style="margin-top:8px" id="qtyPresets"></div>
+
+      <label for="corridorCalc" data-i18n="lbl_corridor">Manipur Highway Corridor (Hill / Valley)</label>
+      <select id="corridorCalc"></select>
+
+      <label for="road" data-i18n="lbl_road">Road disruption &amp; spoilage</label>
+      <select id="road">
+        <option value="live" data-i18n="road_opt_live">Use Live Corridor Status</option>
+        <option value="OPEN" data-i18n="road_opt_open">Clear highway (3% spoilage)</option>
+        <option value="SLOW" data-i18n="road_opt_slow">Landslide / single-lane convoy (11% spoilage)</option>
+        <option value="BLOCKED" data-i18n="road_opt_blocked">Bandh / road blocked detour (25% spoilage)</option>
+      </select>
+
+      <label for="veh" data-i18n="lbl_veh">Vehicle &amp; terrain mode</label>
+      <select id="veh">
+        <option value="1.0" data-i18n="veh_1">Bolero Pickup (Hill feeder + highway)</option>
+        <option value="0.78" data-i18n="veh_2">407 Mini Truck (Direct valley/highway)</option>
+        <option value="0.62" data-i18n="veh_3">Farmer Group Shared Truck (Lowest cost)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <b data-i18n="calc_est">Net profit after transport &amp; spoilage</b>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-outline" id="waCalcBtn" data-i18n="wa_calc_btn">💬 WhatsApp</button>
+          <button type="button" class="btn-outline" id="saveCalcBtn" data-i18n="calc_save">Save</button>
+        </div>
+      </div>
+      <div class="res" id="out"></div>
+      <div id="hillValleyNote" class="outcome-box" style="margin-top:10px"></div>
+      <div id="savedCalcs" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <h2 id="roads" data-i18n="h_roads">Manipur hill &amp; valley road disruptions</h2>
+  <div class="toolbar">
+    <div class="chips" id="terrainChips"></div>
+  </div>
+  <div class="two">
+    <div class="card" id="roadList"></div>
+    <div class="card">
+      <b data-i18n="road_rep_title">Report a road update</b>
+      <label for="rr" data-i18n="lbl_corridor_short">Corridor</label>
+      <select id="rr"></select>
+      <label for="rs" data-i18n="lbl_status">Status</label>
+      <select id="rs">
+        <option value="OPEN" data-i18n="rs_open">Open / Smooth traffic</option>
+        <option value="SLOW" data-i18n="rs_slow">Slow / Single-lane convoy</option>
+        <option value="BLOCKED" data-i18n="rs_blocked">Blocked / Landslide / Bandh</option>
+      </select>
+      <label for="rnote" data-i18n="lbl_rnote">Short note</label>
+      <input id="rnote" placeholder="e.g. Single-lane convoy near Noney bridge">
+      <p style="margin:12px 0 0"><button type="button" class="btn-green" id="rb" data-i18n="road_btn">Update road status</button> <span class="ok-msg" id="rm"></span></p>
+    </div>
+  </div>
+
+  <h2 id="mandi-guide" data-i18n="h_guide">Plain guide: “Modal Price” &amp; how a mandi works</h2>
+  <div class="two">
+    <div class="card tip">
+      <b style="font-size:17px" data-i18n="modal_title">What does “Modal Price” mean?</b>
+      <p class="mut" style="margin:8px 0" data-i18n="modal_body">
+        A mandi reports three prices every day: <b>Minimum</b> (lowest damaged/late lot), <b>Maximum</b> (top graded lot), and <b>Modal</b> (the single price at which <b>most sacks actually sold</b>).
+      </p>
+      <div class="res" style="margin-top:8px">
+        <div style="font-weight:700;font-size:13px" data-i18n="modal_ex_title">Example: 10 sacks of Hathei Chilli at Imphal Mandi</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <span class="tag t-bl" data-i18n="modal_min">2 sacks @ ₹285 (Min)</span>
+          <span class="tag t-ok" data-i18n="modal_mod">6 sacks @ ₹320 (Modal ✓)</span>
+          <span class="tag t-v" data-i18n="modal_max">2 sacks @ ₹355 (Max)</span>
+        </div>
+        <div class="mut" style="margin-top:8px" data-i18n="modal_why">
+          Always benchmark your deal against the <b>Modal price (₹320/kg)</b> — not an inflated Max price or a lowball farmgate offer.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <b style="font-size:17px" data-i18n="mandi_how_t">How a Manipur / Indian Mandi works in 4 steps</b>
+      <div style="margin-top:10px;display:grid;gap:10px">
+        <div><span class="step-num">1</span><b data-i18n="ms1_t">Gate entry &amp; grading</b><div class="mut" data-i18n="ms1_b">Your sacks are weighed and separated by moisture, size, and grade before buyers inspect them.</div></div>
+        <div><span class="step-num">2</span><b data-i18n="ms2_t">Open bidding / negotiation</b><div class="mut" data-i18n="ms2_b">Commission agents (arhatiyas) and shop buyers bid per kg; the most repeated winning bid becomes today’s Modal Price.</div></div>
+        <div><span class="step-num">3</span><b data-i18n="ms3_t">Mandi fees &amp; unloading</b><div class="mut" data-i18n="ms3_b">Expect ~2–4% for market fee, weighing, and hamali (loading). Confirm who pays before unloading.</div></div>
+        <div><span class="step-num">4</span><b data-i18n="ms4_t">Why direct sales earn more</b><div class="mut" data-i18n="ms4_b">Selling straight to hotels, retail shops, or grouped buyers skips 2 middleman markups and captures 60–75% of retail price.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="tips" data-i18n="h_tips">Sell smarter: marketing tips</h2>
+  <div class="grid">
+    <div class="card tip"><b data-i18n="tip1_t">📦 Grade your produce</b><div class="mut" data-i18n="tip1_b">Separate GI Grade-A Hathei chillies or Tamenglong oranges by size. Graded lots earn 15–25% more.</div></div>
+    <div class="card tip"><b data-i18n="tip2_t">🧺 Pack to protect</b><div class="mut" data-i18n="tip2_b">Use ventilated plastic crates for Mao tomatoes and Andro pineapples instead of tight sacks to cut transit spoilage.</div></div>
+    <div class="card tip"><b data-i18n="tip3_t">🕒 Time your harvest</b><div class="mut" data-i18n="tip3_b">Harvest early morning so loads cross NH-2, NH-37, or NH-202 before midday heat and reach Imphal mandis fresh.</div></div>
+    <div class="card tip"><b data-i18n="tip4_t">🤝 Sell in groups</b><div class="mut" data-i18n="tip4_b">Pool Chak-Hao rice sacks or ginger bags with nearby farmers to fill a shared 407 truck and cut hill freight cost by 38%.</div></div>
+  </div>
+
+  <div class="cta" id="join">
+    <h2 style="margin:0 0 8px" data-i18n="cta_h2">Ready to sell direct?</h2>
+    <p style="margin:0 0 14px;opacity:.95" data-i18n="cta_p">List your Manipur or Indian farm batch below in under a minute — or send it straight to WhatsApp groups with zero data overhead.</p>
+    <a class="btn" href="#sellForm" data-i18n="cta_btn">List my produce</a>
+  </div>
+
+  <div class="card" id="sellForm" style="margin-top:16px">
+    <b style="font-size:18px" data-i18n="form_title">Post your harvest listing</b>
+    <div class="two">
+      <div>
+        <label for="fc" data-i18n="lbl_crop">Crop</label>
+        <select id="fc"></select>
+
+        <label for="fq" data-i18n="lbl_qty">Quantity (kg)</label>
+        <input id="fq" type="number" value="150" min="1" max="100000">
+
+        <label for="fp" data-i18n="lbl_ask">Asking price per kg (₹)</label>
+        <input id="fp" type="number" value="260" min="1" max="20000">
+        <div class="mut" id="priceHint" style="margin-top:4px;font-weight:600;color:var(--g)"></div>
+      </div>
+      <div>
+        <label for="fv" data-i18n="lbl_village">Village / Locality</label>
+        <input id="fv" placeholder="e.g. Sirarakhong">
+
+        <label for="fd" data-i18n="lbl_district">District</label>
+        <select id="fd"></select>
+
+        <label for="fcor" data-i18n="lbl_fcor">Highway corridor</label>
+        <select id="fcor"></select>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <label for="fph" data-i18n="lbl_phone">Phone / WhatsApp (optional)</label>
+        <input id="fph" type="tel" placeholder="10-digit Indian mobile number">
+      </div>
+      <div>
+        <label for="fnt" data-i18n="lbl_notes">Grade / packing notes (optional)</label>
+        <input id="fnt" placeholder="e.g. Sun-dried GI batch in 25 kg sacks">
+      </div>
+    </div>
+    <div id="formErr" class="err-msg"></div>
+    <p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="btn-green" id="fb" data-i18n="publish_btn">Publish listing</button>
+      <button type="button" class="btn-outline" id="waDraftBtn" data-i18n="wa_draft_btn">📤 Share draft on WhatsApp</button>
+      <span class="ok-msg" id="fm"></span>
+    </p>
+  </div>
+</main>
+
+<footer data-i18n="footer_txt">KhetiMarket Manipur &amp; India · Works offline (~50 KB) · 📞 Call · WhatsApp · SMS · EN / ꯃꯩꯇꯩ ꯃꯌꯦꯛ / Meiteilon</footer>
+
+<div class="modal-backdrop" id="dealModal" role="dialog" aria-modal="true" aria-labelledby="dealTitle">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <div>
+        <div id="dealTitle" style="font-size:19px;font-weight:800"></div>
+        <div class="mut" id="dealMeta"></div>
+      </div>
+      <button type="button" class="chip" id="closeModalBtn" style="padding:4px 10px">✕</button>
+    </div>
+    <div id="dealBadges" style="margin-top:6px"></div>
+    <label for="dealQty" data-i18n="deal_qty">Order quantity (kg)</label>
+    <input id="dealQty" type="number" min="1">
+    <div class="res" id="dealSummary"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <a class="btn-green" id="waLink" target="_blank" rel="noopener" style="flex:1" data-i18n="deal_wa">💬 WhatsApp</a>
+      <a class="btn" id="callLink" style="flex:1" data-i18n="deal_call">📞 Call</a>
+      <a class="btn-outline" id="smsLink" style="flex:1;justify-content:center" data-i18n="deal_sms">✉️ SMS</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = "khetimarket_manipur_warm_v2";
+
+  const CROPS = [
+    { name:"Sirarakhong Hathei Chilli", nameMni:"ꯁꯤꯔꯥꯔꯥꯈꯣꯡ ꯍꯥꯊꯩ ꯃꯣꯔꯣꯛ", nameRom:"Sirarakhong Hathei Morok", tag:"GI • Ukhrul", emoji:"🌶️", cat:"Spices", origin:"Sirarakhong, Ukhrul", v:260, m:320, c:395, r:520, retailCity:"Imphal / Guwahati Retail", chg:11 },
+    { name:"Chak-Hao Black Rice", nameMni:"ꯆꯛ-ꯍꯥꯎ ꯑꯃꯨꯕꯥ ꯆꯦꯡ", nameRom:"Chak-Hao Amuba Cheng", tag:"GI • Thoubal", emoji:"🍚", cat:"Grains", origin:"Wangjing, Thoubal", v:125, m:155, c:205, r:250, retailCity:"Imphal / Metro Organic Store", chg:8 },
+    { name:"Kachai Lemon", nameMni:"ꯀꯆꯥꯏ ꯆꯝꯄ꯭ꯔꯥ", nameRom:"Kachai Champra", tag:"GI • Ukhrul", emoji:"🍋", cat:"Fruits", origin:"Kachai, Ukhrul", v:55, m:78, c:104, r:125, retailCity:"Imphal / Dimapur Retail", chg:6 },
+    { name:"Tamenglong Orange", nameMni:"ꯇꯥꯃꯦꯡꯂꯣꯡ ꯀꯣꯝꯂꯥ", nameRom:"Tamenglong Komla", tag:"GI • Tamenglong", emoji:"🍊", cat:"Fruits", origin:"Tamenglong Hills", v:48, m:70, c:96, r:120, retailCity:"Imphal / Silchar Retail", chg:9 },
+    { name:"Andro Kew Pineapple", nameMni:"ꯑꯟꯗ꯭ꯔꯣ ꯀꯤꯎ ꯀꯤꯍꯣꯝ", nameRom:"Andro Kew Kihom", tag:"Imphal East", emoji:"🍍", cat:"Fruits", origin:"Andro, Imphal East", v:28, m:42, c:60, r:75, retailCity:"Imphal / Guwahati Retail", chg:4 },
+    { name:"Nadia Ginger", nameMni:"ꯅꯥꯗꯤꯌꯥ ꯁꯤꯡ", nameRom:"Nadia Sing", tag:"Senapati", emoji:"🫚", cat:"Spices", origin:"Maram, Senapati", v:68, m:92, c:118, r:148, retailCity:"Imphal / Siliguri Retail", chg:7 },
+    { name:"U-Morok (King Chilli)", nameMni:"ꯎ-ꯃꯣꯔꯣꯛ", nameRom:"U-Morok", tag:"Bhut Jolokia", emoji:"🔥", cat:"Spices", origin:"Churachandpur", v:380, m:465, c:580, r:760, retailCity:"Imphal / Delhi Gourmet", chg:14 },
+    { name:"Mao Heirloom Tomato", nameMni:"ꯃꯥꯎ ꯈꯥꯃꯦꯟ ꯑꯁꯤꯟꯕꯥ", nameRom:"Mao Khamen Asinba", tag:"Senapati", emoji:"🍅", cat:"Vegetables", origin:"Mao Gate, Senapati", v:24, m:35, c:48, r:64, retailCity:"Imphal / Kohima Retail", chg:5 },
+    { name:"Black Turmeric (Yaimu)", nameMni:"ꯌꯥꯏꯃꯨ (ꯌꯥꯏꯉꯪ ꯑꯃꯨꯕꯥ)", nameRom:"Yaimu (Yaingang Amuba)", tag:"Chandel", emoji:"🟡", cat:"Spices", origin:"Chandel & Tengnoupal", v:115, m:148, c:192, r:260, retailCity:"Guwahati / Ayush Retail", chg:6 },
+    { name:"Bishnupur Cabbage", nameMni:"ꯕꯤꯁ꯭ꯅꯨꯄꯨꯔ ꯀꯣꯕꯤ", nameRom:"Bishnupur Kobi", tag:"Bishnupur", emoji:"🥬", cat:"Vegetables", origin:"Moirang, Bishnupur", v:14, m:22, c:30, r:40, retailCity:"Imphal Bazar Retail", chg:-4 }
+  ];
+
+  const DISTRICTS = [
+    "Imphal West","Imphal East","Thoubal","Bishnupur","Kakching",
+    "Ukhrul","Senapati","Tamenglong","Churachandpur","Chandel",
+    "Kangpokpi","Noney","Kamjong","Tengnoupal","Pherzawl","Jiribam","Other India"
+  ];
+  const HILL_DISTRICTS = new Set(["Ukhrul","Senapati","Tamenglong","Churachandpur","Chandel","Kangpokpi","Noney","Kamjong","Tengnoupal","Pherzawl"]);
+
+  const BASE_CORRIDORS = [
+    { id:"nh2_mao", name:"NH-2 Imphal – Mao – Kohima", terrain:"HILL", distKm:108, feederFee:1.6, scope:"Senapati • Kangpokpi", status:"OPEN", note:"Two-lane traffic smooth at Mao Gate", updated:"35m ago" },
+    { id:"nh37_jiribam", name:"NH-37 Imphal – Jiribam – Silchar", terrain:"HILL", distKm:145, feederFee:2.2, scope:"Noney • Tamenglong • Jiribam", status:"SLOW", note:"Single-lane convoy near Noney bridge", updated:"1h ago" },
+    { id:"nh102_moreh", name:"NH-102 Imphal – Thoubal – Moreh", terrain:"VALLEY", distKm:52, feederFee:0.0, scope:"Thoubal • Kakching • Tengnoupal", status:"OPEN", note:"Flat valley highway clear for 407 trucks", updated:"25m ago" },
+    { id:"nh202_ukhrul", name:"NH-202 Imphal – Ukhrul – Jessami", terrain:"HILL", distKm:84, feederFee:1.9, scope:"Ukhrul • Kamjong", status:"SLOW", note:"Surface repairs near Litan; hill pickup advised", updated:"2h ago" },
+    { id:"tiddim_ccpur", name:"Tiddim Rd (Imphal – Churachandpur)", terrain:"VALLEY", distKm:63, feederFee:0.4, scope:"Bishnupur • Churachandpur", status:"OPEN", note:"Smooth valley-to-foothill road", updated:"50m ago" },
+    { id:"tamenglong_link", name:"Khongsang – Tamenglong Link Road", terrain:"HILL", distKm:135, feederFee:2.8, scope:"Tamenglong", status:"BLOCKED", note:"Hill landslide clearance underway", updated:"3h ago" }
+  ];
+
+  const SEED_LISTINGS = [
+    { id:"s1", crop:"Sirarakhong Hathei Chilli", cropMni:"ꯁꯤꯔꯥꯔꯥꯈꯣꯡ ꯍꯥꯊꯩ ꯃꯣꯔꯣꯛ", cropRom:"Sirarakhong Hathei Morok", cat:"Spices", emoji:"🌶️", qty:180, price:265, village:"Sirarakhong", district:"Ukhrul", corridorId:"nh202_ukhrul", farmer:"Wungreingam A.", phone:"9862140210", notes:"Sun-dried GI-tagged Grade A whole pods.", verified:true, mine:false, sold:false },
+    { id:"s2", crop:"Chak-Hao Black Rice", cropMni:"ꯆꯛ-ꯍꯥꯎ ꯑꯃꯨꯕꯥ ꯆꯦꯡ", cropRom:"Chak-Hao Amuba Cheng", cat:"Grains", emoji:"🍚", qty:600, price:128, village:"Wangjing", district:"Thoubal", corridorId:"nh102_moreh", farmer:"Thoiba Laishram", phone:"9612458890", notes:"Poireiton aromatic variety in 25 kg sacks.", verified:true, mine:false, sold:false },
+    { id:"s3", crop:"Kachai Lemon", cropMni:"ꯀꯆꯥꯏ ꯆꯝꯄ꯭ꯔꯥ", cropRom:"Kachai Champra", cat:"Fruits", emoji:"🍋", qty:320, price:56, village:"Kachai", district:"Ukhrul", corridorId:"nh202_ukhrul", farmer:"Lungmila K.", phone:"9436081234", notes:"Fresh orchard harvest, high juice yield.", verified:true, mine:false, sold:false },
+    { id:"s4", crop:"Tamenglong Orange", cropMni:"ꯇꯥꯃꯦꯡꯂꯣꯡ ꯀꯣꯝꯂꯥ", cropRom:"Tamenglong Komla", cat:"Fruits", emoji:"🍊", qty:450, price:48, village:"Dailong", district:"Tamenglong", corridorId:"tamenglong_link", farmer:"Gaikhonlung P.", phone:"9862994511", notes:"Pre-book harvest; dispatch on clearance.", verified:true, mine:false, sold:false },
+    { id:"s5", crop:"Andro Kew Pineapple", cropMni:"ꯑꯟꯗ꯭ꯔꯣ ꯀꯤꯎ ꯀꯤꯍꯣꯝ", cropRom:"Andro Kew Kihom", cat:"Fruits", emoji:"🍍", qty:750, price:28, village:"Andro", district:"Imphal East", corridorId:"nh102_moreh", farmer:"Memcha Devi", phone:"9774123901", notes:"Sweet hill-slope Kew pineapples.", verified:true, mine:false, sold:false },
+    { id:"s6", crop:"Nadia Ginger", cropMni:"ꯅꯥꯗꯤꯌꯥ ꯁꯤꯡ", cropRom:"Nadia Sing", cat:"Spices", emoji:"🫚", qty:500, price:70, village:"Maram", district:"Senapati", corridorId:"nh2_mao", farmer:"Daili Mao", phone:"9436201188", notes:"Washed mature rhizomes ready on NH-2.", verified:true, mine:false, sold:false },
+    { id:"s7", crop:"Mao Heirloom Tomato", cropMni:"ꯃꯥꯎ ꯈꯥꯃꯦꯟ ꯑꯁꯤꯟꯕꯥ", cropRom:"Mao Khamen Asinba", cat:"Vegetables", emoji:"🍅", qty:400, price:24, village:"Songsong", district:"Senapati", corridorId:"nh2_mao", farmer:"Kaisii P.", phone:"9862503312", notes:"Crate-packed valley transport grade.", verified:false, mine:false, sold:false },
+    { id:"s8", crop:"U-Morok (King Chilli)", cropMni:"ꯎ-ꯃꯣꯔꯣꯛ", cropRom:"U-Morok", cat:"Spices", emoji:"🔥", qty:95, price:385, village:"Tuibong", district:"Churachandpur", corridorId:"tiddim_ccpur", farmer:"Lianthang Z.", phone:"9612770044", notes:"Fresh red & smoked batches ready.", verified:true, mine:false, sold:false },
+    { id:"s9", crop:"Bishnupur Cabbage", cropMni:"ꯕꯤꯁ꯭ꯅꯨꯄꯨꯔ ꯀꯣꯕꯤ", cropRom:"Bishnupur Kobi", cat:"Vegetables", emoji:"🥬", qty:650, price:14, village:"Moirang", district:"Bishnupur", corridorId:"tiddim_ccpur", farmer:"Biren Singh", phone:"9856112233", notes:"Harvested fresh along Tiddim Road.", verified:false, mine:false, sold:false }
+  ];
+
+  const ROAD_META = {
+    OPEN:    { label:"Road open",    labelMni:"ꯂꯝꯕꯤ ꯍꯥꯡꯂꯤ",        labelRom:"Lambi hangli",        cls:"t-ok", ratePer100:1.8, spoil:3 },
+    SLOW:    { label:"Road slow",    labelMni:"ꯂꯝꯕꯤ ꯇꯞꯅꯥ ꯆꯠꯂꯤ",   labelRom:"Lambi tapna chatli",  cls:"t-sl", ratePer100:3.6, spoil:11 },
+    BLOCKED: { label:"Road blocked", labelMni:"ꯂꯝꯕꯤ ꯊꯤꯡꯂꯤ",       labelRom:"Lambi thingli",       cls:"t-bl", ratePer100:6.8, spoil:25 }
+  };
+
+  const I18N = {
+    EN: {
+      nav_browse:"Browse", nav_prices:"Prices & Share", nav_calc:"Hill-Valley Calc", nav_roads:"Roads", nav_guide:"Mandi Guide", nav_join:"Sell",
+      lite_banner:"📶 Low-Data 2G Mode active — zero external images, ultra-light offline layout, 1-tap WhatsApp & SMS text sharing.",
+      hero_badge:"Manipur & India · Retail Share + Hill/Valley Roads · No Login",
+      hero_h1:"See the real retail price. Keep more of every rupee.",
+      hero_sub:"Compare village farmgate, Mandi modal price, and final shop retail price — with Manipur hill vs. valley transport costs, road blockages, Meiteilon support, and 1-tap WhatsApp deals.",
+      search_ph:"Search Hathei chilli, Chak-Hao, Ukhrul, Thoubal…", search_btn:"Search",
+      stat_batches_t:"Active batches", stat_batches_s:"Hill & valley districts",
+      stat_share_t:"Avg. retail share", stat_share_s:"At farmgate vs. ~72% direct",
+      stat_roads_t:"Highways open", stat_roads_s_pre:"blocked · affects spoilage",
+      h_browse:"Fresh from farmers", wa_board_btn:"📤 WhatsApp today’s prices",
+      cat_All:"All", cat_Spices:"Spices", cat_Grains:"Grains", cat_Fruits:"Fruits", cat_Vegetables:"Vegetables",
+      rf_ALL:"All Roads", rf_OPEN:"Road Open", rf_VERIFIED:"Verified", rf_MINE:"My Listings",
+      sort_label:"Sort:", sort_featured:"Featured & Road Open", sort_price_asc:"Lowest ₹/kg", sort_qty_desc:"Largest Quantity",
+      empty_list:"No produce found. Try clearing search or switching to All Roads.",
+      verified:"Verified", yours:"Yours", sold:"Sold", reopen:"Re-open", del:"Delete", contact_btn:"📞 Contact", wa_btn:"💬 WhatsApp",
+      hill_tag:"⛰️ Hill", valley_tag:"🌾 Valley",
+      h_prices:"Real retail prices & farmer’s share",
+      th_crop:"Crop", th_village:"Farmgate", th_mandi:"Mandi modal", th_retail:"Final retail", th_share:"Farmer share", th_trend:"Trend",
+      price_note:"Tap any row to inspect the farmer’s exact share of the shop retail price and load it into the transport calculator.",
+      share_title:"Where does the final retail rupee go?",
+      share_farm_lbl:"Farmer gets (farmgate)", share_mid_lbl:"Transport + Mandi + Spoilage", share_ret_lbl:"Retail & wholesaler markup",
+      share_direct_note:"Selling direct to shops/hotels or grouped buyers lifts farmer share from",
+      h_calc:"Hill vs. Valley transport & profit calculator",
+      lbl_crop:"Crop", lbl_qty:"Quantity (kg)", lbl_corridor:"Manipur Highway Corridor (Hill / Valley)", lbl_road:"Road disruption & spoilage", lbl_veh:"Vehicle & terrain mode",
+      road_opt_live:"Use Live Corridor Status", road_opt_open:"Clear highway (3% spoilage)", road_opt_slow:"Landslide / single-lane convoy (11% spoilage)", road_opt_blocked:"Bandh / road blocked detour (25% spoilage)",
+      veh_1:"Bolero Pickup (Hill feeder + highway)", veh_2:"407 Mini Truck (Direct valley/highway)", veh_3:"Farmer Group Shared Truck (Lowest cost)",
+      calc_est:"Net profit after transport & spoilage", wa_calc_btn:"💬 WhatsApp", calc_save:"Save",
+      best_market:"Best net route", more_than_farm:"more than farmgate sale", after_spoil:"After spoilage, fees & freight",
+      farmgate:"Village farmgate", direct_retail:"Direct to retail shop", gross:"Gross", transport:"Freight", spoilage:"Spoilage", mandi_fee:"Mandi fee",
+      hv_title:"Hill vs. Valley cost gap on this route",
+      saved_empty:"Save a comparison above to keep your best mandi calculations.", saved_hdr:"Saved comparisons",
+      h_roads:"Manipur hill & valley road disruptions",
+      tr_ALL:"All Corridors", tr_HILL:"⛰️ Hill Routes", tr_VALLEY:"🌾 Valley Routes",
+      road_rep_title:"Report a road update", lbl_corridor_short:"Corridor", lbl_status:"Status",
+      rs_open:"Open / Smooth traffic", rs_slow:"Slow / Single-lane convoy", rs_blocked:"Blocked / Landslide / Bandh",
+      lbl_rnote:"Short note", rnote_ph:"e.g. Single-lane convoy near Noney bridge", road_btn:"Update road status", updated_msg:"Updated!",
+      h_guide:"Plain guide: “Modal Price” & how a mandi works",
+      modal_title:"What does “Modal Price” mean?",
+      modal_body:"A mandi reports three prices every day: Minimum (lowest damaged/late lot), Maximum (top graded lot), and Modal (the single price at which most sacks actually sold).",
+      modal_ex_title:"Example: 10 sacks of Hathei Chilli at Imphal Mandi",
+      modal_min:"2 sacks @ ₹285 (Min)", modal_mod:"6 sacks @ ₹320 (Modal ✓)", modal_max:"2 sacks @ ₹355 (Max)",
+      modal_why:"Always benchmark your deal against the Modal price (₹320/kg) — not a rare Max price or a lowball middleman offer.",
+      mandi_how_t:"How a Manipur / Indian Mandi works in 4 steps",
+      ms1_t:"Gate entry & grading", ms1_b:"Your sacks are weighed and separated by moisture, size, and grade before buyers inspect them.",
+      ms2_t:"Open bidding / negotiation", ms2_b:"Commission agents (arhatiyas) and shop buyers bid per kg; the most repeated winning bid becomes today’s Modal Price.",
+      ms3_t:"Mandi fees & unloading", ms3_b:"Expect ~2–4% for market fee, weighing, and hamali (loading). Confirm who pays before unloading.",
+      ms4_t:"Why direct sales earn more", ms4_b:"Selling straight to hotels, retail shops, or grouped buyers skips 2 middleman markups and captures 60–75% of retail price.",
+      h_tips:"Sell smarter: marketing tips",
+      tip1_t:"📦 Grade your produce", tip1_b:"Separate GI Grade-A Hathei chillies or Tamenglong oranges by size. Graded lots earn 15–25% more.",
+      tip2_t:"🧺 Pack to protect", tip2_b:"Use ventilated plastic crates for Mao tomatoes and Andro pineapples instead of tight sacks to cut transit spoilage.",
+      tip3_t:"🕒 Time your harvest", tip3_b:"Harvest early morning so loads cross NH-2, NH-37, or NH-202 before midday heat and reach Imphal mandis fresh.",
+      tip4_t:"🤝 Sell in groups", tip4_b:"Pool Chak-Hao rice sacks or ginger bags with nearby farmers to fill a shared 407 truck and cut hill freight cost by 38%.",
+      cta_h2:"Ready to sell direct?", cta_p:"List your Manipur or Indian farm batch below in under a minute — or send it straight to WhatsApp groups with zero data overhead.", cta_btn:"List my produce",
+      form_title:"Post your harvest listing", lbl_ask:"Asking price per kg (₹)", lbl_village:"Village / Locality", lbl_district:"District", lbl_fcor:"Highway corridor",
+      lbl_phone:"Phone / WhatsApp (optional)", lbl_notes:"Grade / packing notes (optional)",
+      fv_ph:"e.g. Sirarakhong", fph_ph:"10-digit Indian mobile number", fnt_ph:"e.g. Sun-dried GI batch in 25 kg sacks",
+      publish_btn:"Publish listing", wa_draft_btn:"📤 Share draft on WhatsApp", published_msg:"Published!",
+      err_qty:"Enter quantity between 1 and 100,000 kg.", err_price:"Enter valid price per kg (₹1 - ₹20,000).", err_village:"Enter your village or locality name.",
+      footer_txt:"KhetiMarket Manipur & India · Works offline (~50 KB) · 📞 Call · WhatsApp · SMS · EN / ꯃꯩꯇꯩ ꯃꯌꯦꯛ / Meiteilon",
+      deal_qty:"Order quantity (kg)", deal_total:"Estimated order total", deal_wa:"💬 WhatsApp", deal_call:"📞 Call", deal_sms:"✉️ SMS"
+    },
+    MNI: {
+      nav_browse:"ꯌꯦꯡꯕꯥ", nav_prices:"ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯁꯔꯨꯛ", nav_calc:"ꯆꯤꯡ-ꯇꯝ ꯄꯥꯕꯥ", nav_roads:"ꯂꯝꯕꯤꯁꯤꯡ", nav_guide:"ꯃꯟꯗꯤ ꯄꯥꯎꯇꯥꯛ", nav_join:"ꯌꯣꯟꯕꯥ",
+      lite_banner:"📶 2G ꯗꯦꯇꯥ ꯀꯟꯕꯥ ꯃꯣꯗ — ꯃꯃꯤ ꯌꯥꯎꯗꯦ, ꯏꯟꯇꯔꯅꯦꯠ ꯅꯦꯝꯕꯗꯥ ꯊꯨꯅꯥ ꯍꯥꯡꯏ, WhatsApp ꯑꯃꯁꯨꯡ SMS ꯊꯥꯕꯥ ꯌꯥꯏ꯫",
+      hero_badge:"ꯃꯅꯤꯄꯨꯔ ꯑꯃꯁꯨꯡ ꯏꯟꯗꯤꯌꯥ · ꯔꯤꯇꯦꯜ ꯃꯃꯜ ꯁꯔꯨꯛ + ꯆꯤꯡ-ꯇꯝ ꯂꯝꯕꯤ · ꯂꯣꯒꯏꯟ ꯆꯪꯗꯦ",
+      hero_h1:"ꯑꯁꯦꯡꯕꯥ ꯔꯤꯇꯦꯜ ꯃꯃꯜ ꯌꯦꯡꯕꯤꯌꯨ꯫ ꯂꯨꯄꯥ ꯈꯨꯗꯤꯡꯒꯤ ꯍꯦꯟꯅꯥ ꯁꯦꯟꯗꯣꯡ ꯐꯪꯕꯤꯌꯨ꯫",
+      hero_sub:"ꯈꯨꯡꯒꯪꯒꯤ ꯃꯃꯜ, ꯃꯟꯗꯤ ꯃꯣꯗꯦꯜ ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯗꯨꯀꯥꯟꯒꯤ ꯔꯤꯇꯦꯜ ꯃꯃꯜ ꯆꯥꯡꯗꯝꯅꯕꯤꯌꯨ — ꯆꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯝꯒꯤ ꯒꯥꯔꯤ ꯚꯥꯔꯥ, ꯂꯝꯕꯤ ꯊꯤꯡꯕꯥ, ꯃꯩꯇꯩꯂꯣꯟ ꯑꯃꯁꯨꯡ WhatsApp ꯒꯥ ꯂꯣꯏꯅꯅꯥ꯫",
+      search_ph:"ꯍꯥꯊꯩ ꯃꯣꯔꯣꯛ, ꯆꯛ-ꯍꯥꯎ, ꯎꯈ꯭ꯔꯨꯜ, ꯊꯧꯕꯥꯜ ꯊꯤꯌꯨ…", search_btn:"ꯊꯤꯌꯨ",
+      stat_batches_t:"ꯂꯩꯔꯤꯕꯥ ꯕꯦꯠꯆꯁꯤꯡ", stat_batches_s:"ꯆꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯝꯒꯤ ꯖꯤꯂꯥꯁꯤꯡ",
+      stat_share_t:"ꯂꯧꯃꯤꯒꯤ ꯁꯔꯨꯛ", stat_share_s:"ꯈꯨꯡꯒꯪꯗꯥ ~50% · ꯍꯛꯊꯦꯡꯅꯅꯥ ~72%",
+      stat_roads_t:"ꯍꯥꯏꯋꯦ ꯍꯥꯡꯂꯤ", stat_roads_s_pre:"ꯊꯤꯡꯂꯤ · ꯃꯥꯡ-ꯇꯥꯛꯄꯥ ꯍꯦꯟꯒꯠꯍꯜꯂꯤ",
+      h_browse:"ꯂꯧꯃꯤꯁꯤꯡꯗꯒꯤ ꯑꯅꯧꯕꯥ ꯄꯣꯠ-ꯆꯩ", wa_board_btn:"📤 ꯉꯁꯤꯒꯤ ꯃꯃꯜ WhatsApp ꯇꯧꯕꯥ",
+      cat_All:"ꯄꯨꯝꯅꯃꯛ", cat_Spices:"ꯃꯁꯂꯥ", cat_Grains:"ꯆꯦꯡ-ꯍꯋꯥꯏ", cat_Fruits:"ꯎꯍꯩ-ꯋꯥꯍꯩ", cat_Vegetables:"ꯃꯅꯥ-ꯃꯁꯤꯡ",
+      rf_ALL:"ꯂꯝꯕꯤ ꯄꯨꯝꯅꯃꯛ", rf_OPEN:"ꯂꯝꯕꯤ ꯍꯥꯡꯂꯤ", rf_VERIFIED:"ꯆꯨꯝꯕꯥ ꯁꯣꯏꯗꯅꯥ", rf_MINE:"ꯑꯩꯒꯤ ꯂꯤꯁ꯭ꯠ",
+      sort_label:"ꯁꯦꯝꯗꯣꯛꯄꯥ:", sort_featured:"ꯃꯔꯨꯑꯣꯏꯕꯥ ꯑꯃꯁꯨꯡ ꯂꯝꯕꯤ ꯍꯥꯡꯕꯥ", sort_price_asc:"₹/kg ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕꯥ", sort_qty_desc:"ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯕꯥ",
+      empty_list:"ꯃꯍꯩ-ꯃꯔꯣꯡ ꯐꯪꯗꯦ꯫ ꯊꯤꯕꯥ ꯃꯌꯦꯛ ꯂꯧꯊꯣꯛꯄꯤꯌꯨ ꯅꯠꯇ꯭ꯔꯒꯥ 'ꯂꯝꯕꯤ ꯄꯨꯝꯅꯃꯛ' ꯈꯟꯕꯤꯌꯨ꯫",
+      verified:"ꯆꯨꯝꯕꯥ ꯁꯣꯏꯗꯅꯥ", yours:"ꯅꯍꯥꯛꯀꯤ", sold:"ꯌꯣꯟꯈ꯭ꯔꯦ", reopen:"ꯑꯃꯨꯛ ꯍꯥꯡꯗꯣꯛꯄꯥ", del:"ꯂꯧꯊꯣꯛꯄꯥ", contact_btn:"📞 ꯄꯥꯎ ꯐꯥꯎꯕꯥ", wa_btn:"💬 WhatsApp",
+      hill_tag:"⛰️ ꯆꯤꯡ", valley_tag:"🌾 ꯇꯝ",
+      h_prices:"ꯑꯁꯦꯡꯕꯥ ꯔꯤꯇꯦꯜ ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯂꯧꯃꯤꯒꯤ ꯁꯔꯨꯛ",
+      th_crop:"ꯃꯍꯩ-ꯃꯔꯣꯡ", th_village:"ꯈꯨꯡꯒꯪ", th_mandi:"ꯃꯟꯗꯤ ꯃꯣꯗꯦꯜ", th_retail:"ꯔꯤꯇꯦꯜ ꯃꯃꯜ", th_share:"ꯂꯧꯃꯤꯒꯤ ꯁꯔꯨꯛ", th_trend:"ꯆꯠꯅꯕꯤ",
+      price_note:"ꯔꯤꯇꯦꯜ ꯃꯃꯜꯗꯒꯤ ꯂꯧꯃꯤꯅꯥ ꯀꯌꯥ ꯐꯪꯕꯒꯦ ꯌꯦꯡꯅꯕꯥ ꯑꯃꯁꯨꯡ ꯒꯥꯔꯤ ꯚꯥꯔꯥ ꯄꯥꯅꯕꯥ ꯄꯔꯤꯡ ꯑꯃꯗꯥ ꯅꯝꯕꯤꯌꯨ꯫",
+      share_title:"ꯔꯤꯇꯦꯜ ꯃꯃꯜꯒꯤ ꯂꯨꯄꯥ ꯀꯗꯥꯏꯗꯥ ꯆꯠꯂꯤ?",
+      share_farm_lbl:"ꯂꯧꯃꯤꯅꯥ ꯐꯪꯕꯥ (ꯈꯨꯡꯒꯪ)", share_mid_lbl:"ꯒꯥꯔꯤ ꯚꯥꯔꯥ + ꯃꯟꯗꯤ + ꯃꯥꯡꯕꯥ", share_ret_lbl:"ꯔꯤꯇꯦꯜ ꯑꯃꯁꯨꯡ ꯃꯌꯥꯏ ꯆꯜꯂꯤꯕꯥ",
+      share_direct_note:"ꯗꯨꯀꯥꯟ ꯅꯠꯇ꯭ꯔꯒꯥ ꯍꯣꯇꯦꯜꯗꯥ ꯍꯛꯊꯦꯡꯅꯅꯥ ꯌꯣꯟꯕꯗꯥ ꯂꯧꯃꯤꯒꯤ ꯁꯔꯨꯛ ꯍꯦꯟꯒꯠꯂꯤ:",
+      h_calc:"ꯆꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯝꯒꯤ ꯒꯥꯔꯤ ꯚꯥꯔꯥ ꯑꯃꯁꯨꯡ ꯁꯦꯟꯗꯣꯡ ꯄꯥꯕꯥ",
+      lbl_crop:"ꯃꯍꯩ-ꯃꯔꯣꯡ", lbl_qty:"ꯑꯔꯨꯝꯕꯥ (kg)", lbl_corridor:"ꯃꯅꯤꯄꯨꯔ ꯍꯥꯏꯋꯦ ꯂꯝꯕꯤ (ꯆꯤꯡ / ꯇꯝ)", lbl_road:"ꯂꯝꯕꯤ ꯊꯤꯡꯕꯥ ꯑꯃꯁꯨꯡ ꯃꯥꯡ-ꯇꯥꯛꯄꯥ", lbl_veh:"ꯒꯥꯔꯤ ꯃꯈꯜ",
+      road_opt_live:"ꯍꯧꯖꯤꯛꯀꯤ ꯂꯝꯕꯤ ꯐꯤꯚꯝ ꯁꯤꯖꯤꯟꯅꯕꯥ", road_opt_open:"ꯂꯝꯕꯤ ꯍꯥꯡꯂꯤ (3% ꯃꯥꯡꯕꯥ)", road_opt_slow:"ꯆꯤꯡ ꯈꯣꯡꯕꯥ / ꯂꯦꯟ ꯑꯃꯥ (11% ꯃꯥꯡꯕꯥ)", road_opt_blocked:"ꯕꯟꯙ / ꯂꯝꯕꯤ ꯊꯤꯡꯕꯥ (25% ꯃꯥꯡꯕꯥ)",
+      veh_1:"ꯕꯣꯂꯦꯔꯣ ꯄꯤꯛꯑꯞ (ꯆꯤꯡ + ꯍꯥꯏꯋꯦ)", veh_2:"407 ꯃꯤꯅꯤ ꯇ꯭ꯔꯛ (ꯇꯝ/ꯍꯥꯏꯋꯦ)", veh_3:"ꯂꯧꯃꯤ ꯀꯥꯡꯕꯨ ꯄꯨꯟꯅꯥ ꯄꯨꯕꯥ",
+      calc_est:"ꯒꯥꯔꯤ ꯚꯥꯔꯥ ꯀꯛꯂꯕꯥ ꯃꯇꯨꯡꯒꯤ ꯁꯦꯟꯗꯣꯡ", wa_calc_btn:"💬 WhatsApp", calc_save:"ꯁꯦꯚ",
+      best_market:"ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯐꯕꯥ ꯂꯝꯕꯤ", more_than_farm:"ꯈꯨꯡꯒꯪ ꯃꯃꯜꯗꯒꯤ ꯍꯦꯟꯅꯥ", after_spoil:"ꯃꯥꯡꯕꯥ, ꯐꯤꯁ ꯑꯃꯁꯨꯡ ꯒꯥꯔꯤ ꯚꯥꯔꯥ ꯀꯛꯂꯕꯥ ꯃꯇꯨꯡꯗꯥ",
+      farmgate:"ꯈꯨꯡꯒꯪꯒꯤ ꯂꯧꯕꯨꯛ ꯃꯃꯜ", direct_retail:"ꯗꯨꯀꯥꯟꯗꯥ ꯍꯛꯊꯦꯡꯅꯅꯥ", gross:"ꯑꯄꯨꯟꯕꯥ", transport:"ꯒꯥꯔꯤ ꯚꯥꯔꯥ", spoilage:"ꯃꯥꯡ-ꯇꯥꯛꯄꯥ", mandi_fee:"ꯃꯟꯗꯤ ꯐꯤꯁ",
+      hv_title:"ꯂꯝꯕꯤ ꯑꯁꯤꯗꯥ ꯆꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯝꯒꯤ ꯚꯥꯔꯥ ꯈꯦꯠꯅꯕꯥ",
+      saved_empty:"ꯃꯊꯛꯇꯥ ꯁꯦꯚ ꯇꯧꯕꯤꯌꯨ꯫", saved_hdr:"ꯁꯦꯚ ꯇꯧꯔꯕꯥ ꯃꯥꯟꯅꯕꯥꯁꯤꯡ",
+      h_roads:"ꯃꯅꯤꯄꯨꯔ ꯆꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯝꯒꯤ ꯂꯝꯕꯤ ꯐꯤꯚꯝ",
+      tr_ALL:"ꯂꯝꯕꯤ ꯄꯨꯝꯅꯃꯛ", tr_HILL:"⛰️ ꯆꯤꯡꯒꯤ ꯂꯝꯕꯤ", tr_VALLEY:"🌾 ꯇꯝꯒꯤ ꯂꯝꯕꯤ",
+      road_rep_title:"ꯂꯝꯕꯤꯒꯤ ꯐꯤꯚꯝ ꯈꯪꯍꯟꯕꯤꯌꯨ", lbl_corridor_short:"ꯍꯥꯏꯋꯦ ꯂꯝꯕꯤ", lbl_status:"ꯐꯤꯚꯝ",
+      rs_open:"ꯂꯝꯕꯤ ꯍꯥꯡꯂꯤ / ꯅꯤꯡꯊꯤꯅꯥ ꯆꯠꯂꯤ", rs_slow:"ꯇꯞꯅꯥ ꯆꯠꯂꯤ / ꯂꯦꯟ ꯑꯃꯈꯛꯇꯥ", rs_blocked:"ꯂꯝꯕꯤ ꯊꯤꯡꯂꯤ / ꯆꯤꯡ ꯈꯣꯡꯕꯥ / ꯕꯟꯙ",
+      lbl_rnote:"ꯑꯇꯦꯟꯕꯥ ꯋꯥꯔꯣꯜ", rnote_ph:"ꯈꯨꯗꯝ: ꯅꯣꯅꯦ ꯊꯣꯡ ꯃꯅꯥꯛꯇꯥ ꯒꯥꯔꯤ ꯇꯞꯅꯥ ꯆꯠꯂꯤ", road_btn:"ꯂꯝꯕꯤ ꯐꯤꯚꯝ ꯑꯞꯗꯦꯠ ꯇꯧꯕꯥ", updated_msg:"ꯑꯞꯗꯦꯠ ꯇꯧꯔꯦ!",
+      h_guide:"ꯑꯔꯥꯏꯕꯥ ꯋꯥꯍꯩꯅꯥ: “ꯃꯣꯗꯦꯜ ꯃꯃꯜ” ꯑꯃꯁꯨꯡ ꯃꯟꯗꯤ ꯀꯔꯝꯅꯥ ꯆꯠꯂꯤ",
+      modal_title:"“ꯃꯣꯗꯦꯜ ꯃꯃꯜ” ꯍꯥꯏꯕꯁꯤ ꯀꯔꯤꯅꯣ?",
+      modal_body:"ꯃꯟꯗꯤ ꯑꯃꯅꯥ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡ ꯃꯃꯜ ꯑꯍꯨꯝ ꯐꯣꯡꯏ: Minimum (ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕꯥ), Maximum (ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕꯥ), ꯑꯃꯁꯨꯡ Modal (ꯕꯣꯔꯥ ꯑꯌꯥꯝꯕꯥ ꯇꯁꯦꯡꯅꯥ ꯌꯣꯟꯈꯤꯕꯥ ꯃꯃꯜ)꯫",
+      modal_ex_title:"ꯈꯨꯗꯝ: ꯏꯝꯐꯥꯜ ꯃꯟꯗꯤꯗꯥ ꯍꯥꯊꯩ ꯃꯣꯔꯣꯛ ꯕꯣꯔꯥ ꯱꯰",
+      modal_min:"ꯕꯣꯔꯥ ꯲ @ ₹285 (Min)", modal_mod:"ꯕꯣꯔꯥ ꯶ @ ₹320 (Modal ✓)", modal_max:"ꯕꯣꯔꯥ ꯲ @ ₹355 (Max)",
+      modal_why:"ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇꯥ ꯃꯣꯗꯦꯜ ꯃꯃꯜ (₹320/kg) ꯑꯁꯤ ꯌꯦꯡꯂꯒꯥ ꯌꯣꯟꯕꯤꯌꯨ — ꯃꯌꯥꯏ ꯆꯜꯂꯤꯕꯥ ꯃꯤꯑꯣꯏꯒꯤ ꯅꯦꯝꯕꯥ ꯃꯃꯜꯗꯥ ꯊꯥꯖꯕꯤꯒꯅꯨ꯫",
+      mandi_how_t:"ꯃꯅꯤꯄꯨꯔ / ꯏꯟꯗꯤꯌꯥꯒꯤ ꯃꯟꯗꯤ ꯀꯔꯝꯅꯥ ꯆꯠꯂꯤ (ꯈꯣꯡꯊꯥꯡ ꯴)",
+      ms1_t:"ꯒꯦꯠꯇꯥ ꯆꯪꯕꯥ ꯑꯃꯁꯨꯡ ꯒ꯭ꯔꯦꯗ ꯈꯥꯏꯕꯥ", ms1_b:"ꯂꯩꯕꯥ ꯃꯤꯑꯣꯏꯁꯤꯡꯅꯥ ꯌꯦꯡꯗ꯭ꯔꯤꯉꯩꯗꯥ ꯅꯍꯥꯛꯀꯤ ꯕꯣꯔꯥ ꯑꯔꯨꯝꯕꯥ ꯑꯣꯜꯂꯒꯥ ꯃꯆꯥ-ꯑꯆꯧ ꯈꯥꯏꯗꯣꯛꯏ꯫",
+      ms2_t:"ꯍꯥꯡꯅꯥ ꯃꯃꯜ ꯇꯥꯟꯅꯕꯥ", ms2_b:"ꯑꯔꯍꯇꯤꯌꯥ ꯑꯃꯁꯨꯡ ꯗꯨꯀꯥꯟꯒꯤ ꯕꯥꯌꯔꯁꯤꯡꯅꯥ ꯀꯤ.ꯒ꯭ꯔꯥ. ꯑꯃꯒꯤ ꯃꯃꯜ ꯍꯥꯏ; ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯅꯥ ꯇꯥꯟꯅꯕꯥ ꯃꯃꯜ ꯑꯗꯨ ꯃꯣꯗꯦꯜ ꯃꯃꯜ ꯑꯣꯏ꯫",
+      ms3_t:"ꯃꯟꯗꯤ ꯐꯤꯁ ꯑꯃꯁꯨꯡ ꯊꯥꯡꯕꯥ", ms3_b:"ꯃꯥꯔꯀꯦꯠ ꯐꯤꯁ ꯑꯃꯁꯨꯡ ꯍꯃꯥꯂꯤ (꯲–꯴%) ꯆꯪꯏ꯫ ꯕꯣꯔꯥ ꯊꯥꯗ꯭ꯔꯤꯉꯩꯗꯥ ꯀꯅꯥꯅꯥ ꯄꯤꯒꯗꯒꯦ ꯍꯪꯕꯤꯌꯨ꯫",
+      ms4_t:"ꯍꯛꯊꯦꯡꯅꯅꯥ ꯌꯣꯟꯕꯗꯥ ꯀꯔꯤꯒꯤ ꯍꯦꯟꯅꯥ ꯐꯪꯕꯒꯦ", ms4_b:"ꯗꯨꯀꯥꯟ ꯅꯠꯇ꯭ꯔꯒꯥ ꯍꯣꯇꯦꯜꯗꯥ ꯍꯛꯊꯦꯡꯅꯅꯥ ꯌꯣꯟꯕꯗꯥ ꯃꯌꯥꯏ ꯆꯜꯂꯤꯕꯥ ꯃꯤꯑꯣꯏ ꯲ꯒꯤ ꯁꯦꯟꯗꯣꯡ ꯂꯧꯊꯣꯛꯇꯨꯅꯥ ꯔꯤꯇꯦꯜ ꯃꯃꯜꯒꯤ ꯶꯰–꯷꯵% ꯐꯪꯏ꯫",
+      h_tips:"ꯂꯧꯁꯤꯡꯅꯥ ꯌꯣꯟꯕꯥ: ꯀꯩꯊꯦꯜ ꯄꯥꯎꯇꯥꯛ",
+      tip1_t:"📦 ꯃꯍꯩ-ꯃꯔꯣꯡ ꯃꯊꯛ-ꯃꯈꯥ ꯈꯥꯏꯗꯣꯛꯄꯤꯌꯨ", tip1_b:"ꯖꯤ.ꯑꯥꯏ. ꯒ꯭ꯔꯦꯗ-ꯑꯦ ꯍꯥꯊꯩ ꯃꯣꯔꯣꯛ ꯅꯠꯇ꯭ꯔꯒꯥ ꯇꯥꯃꯦꯡꯂꯣꯡ ꯀꯣꯝꯂꯥ ꯆꯥꯎꯕꯥ-ꯄꯤꯛꯄꯥ ꯈꯥꯏꯗꯣꯛꯄꯤꯌꯨ꯫ ꯱꯵–꯲꯵% ꯃꯃꯜ ꯍꯦꯟꯅꯥ ꯐꯪꯏ꯫",
+      tip2_t:"🧺 ꯃꯥꯡ-ꯇꯥꯛꯇꯅꯕꯥ ꯄꯦꯛ ꯇꯧꯕꯤꯌꯨ", tip2_b:"ꯃꯥꯎ ꯈꯥꯃꯦꯟ ꯑꯁꯤꯟꯕꯥ ꯑꯃꯁꯨꯡ ꯑꯟꯗ꯭ꯔꯣ ꯀꯤꯍꯣꯝ ꯕꯣꯔꯥꯗꯥ ꯅꯝꯁꯤꯟꯗꯨꯅꯥ ꯊꯝꯕꯒꯤ ꯃꯍꯨꯠꯇꯥ ꯄ꯭ꯂꯥꯁ꯭ꯇꯤꯛ ꯀ꯭ꯔꯦꯠꯇꯥ ꯍꯥꯞꯄꯤꯌꯨ꯫",
+      tip3_t:"🕒 ꯑꯌꯨꯛ ꯉꯟꯅꯥ ꯂꯧꯊꯣꯛꯄꯤꯌꯨ", tip3_b:"ꯅꯨꯡꯊꯤꯜꯒꯤ ꯃꯩꯁꯥ ꯍꯦꯟꯒꯠꯇ꯭ꯔꯤꯉꯩꯗꯥ ꯑꯌꯨꯛ ꯉꯟꯅꯥ NH-2, NH-37 ꯅꯠꯇ꯭ꯔꯒꯥ NH-202 ꯂꯥꯟꯗꯨꯅꯥ ꯏꯝꯐꯥꯜ ꯀꯩꯊꯦꯜ ꯌꯧꯍꯟꯕꯤꯌꯨ꯫",
+      tip4_t:"🤝 ꯄꯨꯟꯅꯥ ꯌꯣꯟꯃꯤꯟꯅꯕꯤꯌꯨ", tip4_b:"ꯃꯅꯥꯛ-ꯅꯀꯄꯥ ꯂꯧꯃꯤꯁꯤꯡꯒꯥ ꯄꯨꯟꯅꯥ ꯆꯛ-ꯍꯥꯎ ꯅꯠꯇ꯭ꯔꯒꯥ ꯁꯤꯡ 407 ꯇ꯭ꯔꯛ ꯑꯃꯗꯥ ꯊꯥꯔꯒꯥ ꯆꯤꯡꯒꯤ ꯒꯥꯔꯤ ꯚꯥꯔꯥ ꯳꯸% ꯍꯟꯊꯍꯟꯕꯤꯌꯨ꯫",
+      cta_h2:"ꯍꯛꯊꯦꯡꯅꯅꯥ ꯌꯣꯟꯕꯥ ꯍꯧꯒꯗ꯭ꯔꯥ?", cta_p:"ꯃꯤꯅꯤꯠ ꯱ꯒꯤ ꯃꯅꯨꯡꯗꯥ ꯄꯣꯠ-ꯆꯩ ꯂꯤꯁ꯭ꯠ ꯇꯧꯕꯤꯌꯨ — ꯅꯠꯇ꯭ꯔꯒꯥ ꯗꯦꯇꯥ ꯆꯪꯗꯅꯥ WhatsApp ꯒ꯭ꯔꯨꯞꯇꯥ ꯍꯛꯊꯦꯡꯅꯅꯥ ꯊꯥꯕꯤꯌꯨ꯫", cta_btn:"ꯑꯩꯒꯤ ꯄꯣꯠ-ꯆꯩ ꯂꯤꯁ꯭ꯠ ꯇꯧꯕꯥ",
+      form_title:"ꯅꯍꯥꯛꯀꯤ ꯃꯍꯩ-ꯃꯔꯣꯡ ꯂꯤꯁ꯭ꯠ ꯄꯣꯁ꯭ꯠ ꯇꯧꯕꯤꯌꯨ", lbl_ask:"kg ꯑꯃꯒꯤ ꯃꯃꯜ (₹)", lbl_village:"ꯈꯨꯡꯒꯪ / ꯃꯐꯝ", lbl_district:"ꯖꯤꯂꯥ", lbl_fcor:"ꯍꯥꯏꯋꯦ ꯂꯝꯕꯤ",
+      lbl_phone:"ꯐꯣꯟ / WhatsApp (ꯑꯣꯞꯁꯅꯦꯜ)", lbl_notes:"ꯃꯈꯜ / ꯄꯦꯀꯤꯡ ꯋꯥꯔꯣꯜ (ꯑꯣꯞꯁꯅꯦꯜ)",
+      fv_ph:"ꯈꯨꯗꯝ: ꯁꯤꯔꯥꯔꯥꯈꯣꯡ", fph_ph:"ꯗꯤꯖꯤꯠ ꯱꯰ꯒꯤ ꯃꯣꯕꯥꯏꯜ ꯅꯝꯕꯔ", fnt_ph:"ꯈꯨꯗꯝ: ꯅꯨꯃꯤꯠꯇꯥ ꯐꯧꯕꯥ ꯖꯤ.ꯑꯥꯏ. ꯒ꯭ꯔꯦꯗ ꯲꯵ kg ꯕꯣꯔꯥ",
+      publish_btn:"ꯂꯤꯁ꯭ꯠ ꯐꯣꯡꯕꯤꯌꯨ", wa_draft_btn:"📤 ꯗ꯭ꯔꯥꯐ꯭ꯠ WhatsApp ꯇꯧꯕꯥ", published_msg:"ꯐꯣꯡꯂꯦ!",
+      err_qty:"ꯑꯔꯨꯝꯕꯥ kg ꯱ ꯗꯒꯤ ꯱꯰꯰,꯰꯰꯰ ꯐꯥꯎꯕꯒꯤ ꯃꯅꯨꯡꯗꯥ ꯏꯕꯤꯌꯨ꯫", err_price:"kg ꯑꯃꯒꯤ ꯃꯃꯜ (₹1 - ₹20,000) ꯆꯨꯝꯅꯥ ꯏꯕꯤꯌꯨ꯫", err_village:"ꯅꯍꯥꯛꯀꯤ ꯈꯨꯡꯒꯪ ꯅꯠꯇ꯭ꯔꯒꯥ ꯃꯐꯝꯒꯤ ꯃꯃꯤꯡ ꯏꯕꯤꯌꯨ꯫",
+      footer_txt:"ꯈꯦꯇꯤꯃꯥꯔꯀꯦꯠ ꯃꯅꯤꯄꯨꯔ ꯑꯃꯁꯨꯡ ꯏꯟꯗꯤꯌꯥ · ꯑꯣꯐꯂꯥꯏꯟ ꯆꯠꯂꯤ (~50 KB) · 📞 ꯀꯣꯜ · WhatsApp · SMS · EN / ꯃꯩꯇꯩ ꯃꯌꯦꯛ / Meiteilon",
+      deal_qty:"ꯑꯣꯔꯗꯔ ꯑꯔꯨꯝꯕꯥ (kg)", deal_total:"ꯑꯄꯨꯟꯕꯥ ꯃꯃꯜ", deal_wa:"💬 WhatsApp", deal_call:"📞 ꯀꯣꯜ", deal_sms:"✉️ SMS"
+    },
+    ROM: {
+      nav_browse:"Yengbiyu", nav_prices:"Mamal & Saruk", nav_calc:"Ching-Tam Calc", nav_roads:"Lambi", nav_guide:"Mandi Guide", nav_join:"Yonbiyu",
+      lite_banner:"📶 Low-Data 2G Mode onle — photo yaode, offline/2G da thuna hang-i, 1-tap WhatsApp amasung SMS thaba yai.",
+      hero_badge:"Manipur & India · Retail Saruk + Ching/Tam Lambi · Login Changde",
+      hero_h1:"Asengba retail mamal yengbiyu. Lupa khudinggi henna sendong fangbiyu.",
+      hero_sub:"Khunggang mamal, Mandi modal mamal amasung dukan retail mamal changdamnani — Manipur ching amasung tam gari bhara, lambi thingba, Meiteilon amasung WhatsApp ga loinana.",
+      search_ph:"Hathei morok, Chak-Hao, Ukhrul, Thoubal thiyu…", search_btn:"Thiyu",
+      stat_batches_t:"Leiriba batchsing", stat_batches_s:"Ching amasung tam districtsingda",
+      stat_share_t:"Loumigi saruk", stat_share_s:"Khunggangda ~50% · Hakthengnana ~72%",
+      stat_roads_t:"Highway hangli", stat_roads_s_pre:"thingli · mang-takpa hengathalli",
+      h_browse:"Loumisingdagi anouba pot-chei", wa_board_btn:"📤 Ngasigi mamal WhatsApp touba",
+      cat_All:"Pumnamak", cat_Spices:"Masala", cat_Grains:"Cheng-Hawai", cat_Fruits:"Uhei-Wahei", cat_Vegetables:"Mana-Masing",
+      rf_ALL:"Lambi Pumnamak", rf_OPEN:"Lambi Hangli", rf_VERIFIED:"Verified", rf_MINE:"Eigi List",
+      sort_label:"Semdokpa:", sort_featured:"Maruoiba & Lambi Hangba", sort_price_asc:"Khwaidagi nemba ₹/kg", sort_qty_desc:"Khwaidagi yamba",
+      empty_list:"Pot-chei fangde. Thiba mayek louthokpiyu nattraga 'Lambi Pumnamak' khanbiyu.",
+      verified:"Verified", yours:"Nahakki", sold:"Yonkhre", reopen:"Amuk hangdokpa", del:"Louthokpa", contact_btn:"📞 Pau faoba", wa_btn:"💬 WhatsApp",
+      hill_tag:"⛰️ Ching", valley_tag:"🌾 Tam",
+      h_prices:"Asengba retail mamal amasung loumigi saruk",
+      th_crop:"Mahei-Marong", th_village:"Khunggang", th_mandi:"Mandi modal", th_retail:"Retail mamal", th_share:"Loumi saruk", th_trend:"Trend",
+      price_note:"Retail mamaldagi loumina kaya fangbage yengnaba amasung gari bhara panaba paring amada nambiyu.",
+      share_title:"Retail mamalgi lupa kadaida chatli?",
+      share_farm_lbl:"Loumina fangba (Khunggang)", share_mid_lbl:"Gari bhara + Mandi + Mangba", share_ret_lbl:"Retail & mayai challiba",
+      share_direct_note:"Dukan nattraga hotelda hakthengnana yonbada loumigi saruk hengatli:",
+      h_calc:"Ching amasung Tam gari bhara & sendong calculator",
+      lbl_crop:"Mahei-Marong", lbl_qty:"Arumba (kg)", lbl_corridor:"Manipur Highway Lambi (Ching / Tam)", lbl_road:"Lambi thingba amasung mang-takpa", lbl_veh:"Gari makhal",
+      road_opt_live:"Houjikki lambi phibam sijinnaba", road_opt_open:"Lambi hangli (3% mangba)", road_opt_slow:"Ching khongba / single-lane (11% mangba)", road_opt_blocked:"Bandh / lambi thingba (25% mangba)",
+      veh_1:"Bolero Pickup (Ching feeder + highway)", veh_2:"407 Mini Truck (Tam/highway)", veh_3:"Loumi Kangbu Punna Puba",
+      calc_est:"Gari bhara kaklaba matunggi sendong", wa_calc_btn:"💬 WhatsApp", calc_save:"Save",
+      best_market:"Khwaidagi phaba lambi", more_than_farm:"khunggang mamaldagi henna", after_spoil:"Mangba, fees & gari bhara kaklaba matungda",
+      farmgate:"Khunggang loubuk mamal", direct_retail:"Dukanda hakthengnana", gross:"Apunba", transport:"Bhara", spoilage:"Mangba", mandi_fee:"Mandi fee",
+      hv_title:"Lambi asida Ching amasung Tam bhara khetanaba",
+      saved_empty:"Mathakta Save toubiyu.", saved_hdr:"Save touraba mannaba",
+      h_roads:"Manipur ching & tam lambi phibam",
+      tr_ALL:"Lambi Pumnamak", tr_HILL:"⛰️ Ching Lambi", tr_VALLEY:"🌾 Tam Lambi",
+      road_rep_title:"Lambi phibam khanghanbiyu", lbl_corridor_short:"Highway Lambi", lbl_status:"Phibam",
+      rs_open:"Hangli / Ningthina chatli", rs_slow:"Tapna chatli / Single-lane", rs_blocked:"Thingli / Ching khongba / Bandh",
+      lbl_rnote:"Atenba warol", rnote_ph:"Khudam: Noney thong manakta gari tapna chatli", road_btn:"Lambi update touba", updated_msg:"Update toure!",
+      h_guide:"Araiba waheina: “Modal Price” & Mandi karamna chatli",
+      modal_title:"“Modal Price” haibasi karino?",
+      modal_body:"Mandi amana numit khuding mamal ahum phong-i: Minimum (khwaidagi nemba), Maximum (khwaidagi wangba), amasung Modal (bora ayamba tasengna yonkhiba mamal).",
+      modal_ex_title:"Khudam: Imphal Mandida Hathei Morok bora 10",
+      modal_min:"Bora 2 @ ₹285 (Min)", modal_mod:"Bora 6 @ ₹320 (Modal ✓)", modal_max:"Bora 2 @ ₹355 (Max)",
+      modal_why:"Matam pumnamakta Modal mamal (₹320/kg) asi yenglaga yonbiyu — mayai challiba mioigi nemba mamalda thajabiganu.",
+      mandi_how_t:"Manipur / India Mandi karamna chatli (Khointhang 4)",
+      ms1_t:"Gate changba amasung grade khaiba", ms1_b:"Leiba mioisingna yengdringeida nahakki bora arumba ollaga macha-achou khaidok-i.",
+      ms2_t:"Hangna mamal tannaba", ms2_b:"Arhatiya amasung dukan buyersingna kg amagi mamal hai; khwaidagi yamna tannaba mamal adu Modal Price oii.",
+      ms3_t:"Mandi fees amasung thangba", ms3_b:"Market fee amasung hamali (2–4%) chang-i. Bora thadringeida kanana pigadage hangbiyu.",
+      ms4_t:"Hakthengnana yonbada karigi henna fangbage", ms4_b:"Dukan nattraga hotelda hakthengnana yonbada mayai challiba 2gi sendong louthoktuna retail mamalgi 60–75% fang-i.",
+      h_tips:"Lousingna yonba: keithel pautak",
+      tip1_t:"📦 Grade khaidokpiyu", tip1_b:"GI Grade-A Hathei morok nattraga Tamenglong komla chaoba-pikpa khaidokpiyu. 15–25% henna fang-i.",
+      tip2_t:"🧺 Mang-taktanaba pack toubiyu", tip2_b:"Mao khamen amasung Andro kihom borada namsinduna thambagi mahutta plastic crate-ta happiyu.",
+      tip3_t:"🕒 Ayuk nganna louthokpiyu", tip3_b:"Nungthil meisa hengattringeida ayuk nganna NH-2, NH-37 nattraga NH-202 landuna Imphal keithel youhanbiyu.",
+      tip4_t:"🤝 Punna yonminnabiyu", tip4_b:"Manak-nakpa loumisingga punna Chak-Hao nattraga sing 407 truck amada tharaga ching bhara 38% hanthahanbiyu.",
+      cta_h2:"Hakthengnana yonba hougadra?", cta_p:"Minute 1gi manungda list toubiyu — nattraga data changdana WhatsApp groupta hakthengnana thabiyu.", cta_btn:"Eigi pot-chei list touba",
+      form_title:"Nahakki mahei-marong list post toubiyu", lbl_ask:"kg amagi mamal (₹)", lbl_village:"Khunggang / Mapham", lbl_district:"District", lbl_fcor:"Highway Lambi",
+      lbl_phone:"Phone / WhatsApp (optional)", lbl_notes:"Grade / packing warol (optional)",
+      fv_ph:"Khudam: Sirarakhong", fph_ph:"Digit 10gi mobile number", fnt_ph:"Khudam: Numitta phouba GI grade 25 kg bora",
+      publish_btn:"List phongbiyu", wa_draft_btn:"📤 Draft WhatsApp touba", published_msg:"Phongle!",
+      err_qty:"Arumba kg 1 dagi 100,000 faobagi manungda ibiyu.", err_price:"kg amagi mamal (₹1 - ₹20,000) chumna ibiyu.", err_village:"Nahakki khunggang nattraga maphamgi maming ibiyu.",
+      footer_txt:"KhetiMarket Manipur & India · Offline chatli (~50 KB) · 📞 Call · WhatsApp · SMS · EN / ꯃꯩꯇꯩ ꯃꯌꯦꯛ / Meiteilon",
+      deal_qty:"Order arumba (kg)", deal_total:"Apunba mamal", deal_wa:"💬 WhatsApp", deal_call:"📞 Call", deal_sms:"✉️ SMS"
+    }
+  };
+
+  function dict(){ return I18N[state.lang] || I18N.EN; }
+  function cropName(c){
+    if (state.lang === "MNI" && c.nameMni) return c.nameMni;
+    if (state.lang === "ROM" && c.nameRom) return c.nameRom;
+    return c.name;
+  }
+  function itemCropName(i){
+    if (state.lang === "MNI" && i.cropMni) return i.cropMni;
+    if (state.lang === "ROM" && i.cropRom) return i.cropRom;
+    return i.crop;
+  }
+  function roadLabel(rm){
+    if (state.lang === "MNI") return rm.labelMni;
+    if (state.lang === "ROM") return rm.labelRom;
+    return rm.label;
+  }
+  function nextLangLabel(){
+    if (state.lang === "EN") return "ꯃꯩꯇꯩ ꯃꯌꯦꯛ";
+    if (state.lang === "MNI") return "Meiteilon";
+    return "EN";
+  }
+
+  function loadSaved(){
+    try {
+      const r = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("khetimarket_manipur_warm_v1");
+      if (r) return JSON.parse(r);
+    } catch(_){}
+    return {};
+  }
+
+  const saved = loadSaved();
+  const autoSaveData = !!(navigator.connection && navigator.connection.saveData);
+  const initialLang = (saved.lang === "MNI" || saved.lang === "ROM" || saved.lang === "EN") ? saved.lang : "EN";
+  const state = {
+    theme: saved.theme || "light",
+    lang: initialLang,
+    lowData: typeof saved.lowData === "boolean" ? saved.lowData : autoSaveData,
+    userListings: Array.isArray(saved.userListings) ? saved.userListings : [],
+    roadOverrides: saved.roadOverrides || {},
+    savedCalcs: Array.isArray(saved.savedCalcs) ? saved.savedCalcs : [],
+    cat: "All",
+    roadFilter: "ALL",
+    terrainFilter: "ALL",
+    selectedCropIdx: 0,
+    sort: "featured",
+    q: ""
+  };
+
+  function persist(){
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        theme: state.theme,
+        lang: state.lang,
+        lowData: state.lowData,
+        userListings: state.userListings,
+        roadOverrides: state.roadOverrides,
+        savedCalcs: state.savedCalcs
+      }));
+    } catch(_){}
+  }
+
+  function inr(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+
+  function getCorridors(){
+    return BASE_CORRIDORS.map(c => {
+      const ov = state.roadOverrides[c.id];
+      return ov ? { ...c, status: ov.status, note: ov.note, updated: "Just updated", custom: true } : c;
+    });
+  }
+
+  function getAllListings(){
+    const cors = getCorridors();
+    const byId = Object.fromEntries(cors.map(c => [c.id, c]));
+    return [...state.userListings, ...SEED_LISTINGS].map(i => {
+      const cor = byId[i.corridorId] || cors[0];
+      const terrain = HILL_DISTRICTS.has(i.district) ? "HILL" : cor.terrain;
+      return { ...i, corridorName: cor.name, roadStatus: cor.status, terrain };
+    });
+  }
+
+  function applyThemeAndLang(){
+    const d = dict();
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.lang = state.lang === "MNI" ? "mni" : "en";
+    document.body.classList.toggle("low-data", state.lowData);
+    document.getElementById("themeBtn").textContent = state.theme === "light" ? "🌙 Dark" : "☀️ Light";
+    document.getElementById("langBtn").textContent = nextLangLabel();
+    const liteBtn = document.getElementById("liteBtn");
+    liteBtn.classList.toggle("active", state.lowData);
+    liteBtn.textContent = state.lowData ? "📶 2G ON" : "📶 2G Lite";
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (d[k]) el.textContent = d[k];
+    });
+    document.getElementById("heroH1").textContent = d.hero_h1;
+    document.getElementById("q").placeholder = d.search_ph;
+    document.getElementById("rnote").placeholder = d.rnote_ph;
+    document.getElementById("fv").placeholder = d.fv_ph;
+    document.getElementById("fph").placeholder = d.fph_ph;
+    document.getElementById("fnt").placeholder = d.fnt_ph;
+  }
+
+  function renderStats(){
+    const d = dict();
+    const cors = getCorridors();
+    const all = getAllListings();
+    const open = cors.filter(c => c.status === "OPEN").length;
+    const blocked = cors.filter(c => c.status === "BLOCKED").length;
+    const avgShare = Math.round(CROPS.reduce((s,c) => s + (c.v / c.r) * 100, 0) / CROPS.length);
+    document.getElementById("statsGrid").innerHTML = `
+      <div class="card"><div class="big">${all.length}</div><b>${d.stat_batches_t}</b><div class="mut">${d.stat_batches_s}</div></div>
+      <div class="card"><div class="big">${avgShare}% → 72%</div><b>${d.stat_share_t}</b><div class="mut">${d.stat_share_s}</div></div>
+      <div class="card"><div class="big">${open}/${cors.length}</div><b>${d.stat_roads_t}</b><div class="mut">${blocked} ${d.stat_roads_s_pre}</div></div>
+    `;
+  }
+
+  function renderChips(){
+    const d = dict();
+    const cats = [["All",d.cat_All],["Spices",d.cat_Spices],["Grains",d.cat_Grains],["Fruits",d.cat_Fruits],["Vegetables",d.cat_Vegetables]];
+    document.getElementById("chips").innerHTML = cats.map(([k,lbl]) =>
+      `<button type="button" class="chip ${state.cat === k ? "on" : ""}" data-cat="${k}">${lbl}</button>`
+    ).join("");
+
+    const rf = [["ALL",d.rf_ALL],["OPEN",d.rf_OPEN],["VERIFIED",d.rf_VERIFIED],["MINE",d.rf_MINE]];
+    document.getElementById("roadChips").innerHTML = rf.map(([k,lbl]) =>
+      `<button type="button" class="chip y-on ${state.roadFilter === k ? "on" : ""}" data-rf="${k}">${lbl}</button>`
+    ).join("");
+
+    const tf = [["ALL",d.tr_ALL],["HILL",d.tr_HILL],["VALLEY",d.tr_VALLEY]];
+    document.getElementById("terrainChips").innerHTML = tf.map(([k,lbl]) =>
+      `<button type="button" class="chip ${state.terrainFilter === k ? "on" : ""}" data-tf="${k}">${lbl}</button>`
+    ).join("");
+  }
+
+  function renderListings(){
+    const d = dict();
+    const all = getAllListings();
+    const q = state.q.toLowerCase().trim();
+    let list = all.filter(i => {
+      const mQ = !q ||
+        i.crop.toLowerCase().includes(q) ||
+        (i.cropMni || "").includes(q) ||
+        (i.cropRom || "").toLowerCase().includes(q) ||
+        i.village.toLowerCase().includes(q) ||
+        i.district.toLowerCase().includes(q) ||
+        (i.notes || "").toLowerCase().includes(q);
+      const mC = state.cat === "All" || i.cat === state.cat;
+      const mR = state.roadFilter === "ALL" ||
+        (state.roadFilter === "OPEN" && i.roadStatus === "OPEN") ||
+        (state.roadFilter === "VERIFIED" && i.verified) ||
+        (state.roadFilter === "MINE" && i.mine);
+      return mQ && mC && mR;
+    });
+
+    if (state.sort === "price_asc") list.sort((a,b) => a.price - b.price);
+    else if (state.sort === "qty_desc") list.sort((a,b) => b.qty - a.qty);
+    else list.sort((a,b) => (b.mine - a.mine) || (a.sold - b.sold));
+
+    document.getElementById("countNote").textContent = state.lang === "MNI"
+      ? `${all.length} ꯒꯤ ꯃꯅꯨꯡꯗꯥ ${list.length} ꯎꯠꯂꯤ`
+      : `Showing ${list.length} of ${all.length} batches`;
+    const box = document.getElementById("list");
+    if (!list.length){
+      box.innerHTML = `<div class="card mut">${d.empty_list}</div>`;
+      return;
+    }
+
+    box.innerHTML = list.map(i => {
+      const rm = ROAD_META[i.roadStatus] || ROAD_META.OPEN;
+      const rLbl = roadLabel(rm);
+      const trLbl = i.terrain === "HILL" ? d.hill_tag : d.valley_tag;
+      const ph = (i.phone || "").replace(/\D/g, "");
+      const waNum = ph.length === 10 ? "91" + ph : ph;
+      const waText = encodeURIComponent(`KhetiMarket: Interested in ${i.crop} (${i.qty}kg @ ₹${i.price}/kg) from ${i.village}, ${i.district}.`);
+      const waUrl = waNum ? `https://wa.me/${waNum}?text=${waText}` : `https://wa.me/?text=${waText}`;
+      return `
+        <div class="card prod" style="${i.sold ? "opacity:.7;" : ""}">
+          <div class="em">${i.emoji}</div>
+          <div class="prod-body">
+            <b>${itemCropName(i)}, ${i.qty} kg</b>
+            <div class="mut">${i.village}, ${i.district}</div>
+            <div class="price">${inr(i.price)}/kg</div>
+            <div>
+              <span class="tag ${rm.cls}">${rLbl}</span>
+              <span class="tag t-hill">${trLbl}</span>
+              ${i.verified ? `<span class="tag t-v">${d.verified}</span>` : ""}
+              ${i.mine ? `<span class="tag t-v">${i.sold ? d.sold : d.yours}</span>` : ""}
+            </div>
+            ${i.notes ? `<div class="mut" style="margin-top:5px">${i.notes}</div>` : ""}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button class="sm" type="button" data-deal="${i.id}">${d.contact_btn}</button>
+              <a class="btn-outline" style="margin-top:8px" href="${waUrl}" target="_blank" rel="noopener">${d.wa_btn}</a>
+              ${i.mine ? `<button class="btn-outline" style="margin-top:8px" type="button" data-sold="${i.id}">${i.sold ? d.reopen : d.sold}</button>` : ""}
+              ${i.mine ? `<button class="btn-danger" style="margin-top:8px" type="button" data-del="${i.id}">${d.del}</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderPriceBoard(){
+    document.getElementById("priceBody").innerHTML = CROPS.map((c, idx) => {
+      const cls = c.chg >= 0 ? "up" : "dn";
+      const arr = c.chg >= 0 ? "▲" : "▼";
+      const sharePct = Math.round((c.v / c.r) * 100);
+      const active = idx === state.selectedCropIdx ? "active-row" : "";
+      return `
+        <tr class="pick-row ${active}" data-pick="${idx}">
+          <td><b>${state.lowData ? "" : c.emoji + " "}${cropName(c)}</b><br><span class="mut">${c.tag}</span></td>
+          <td>₹${c.v}</td>
+          <td style="font-weight:800;color:var(--g)">₹${c.m}</td>
+          <td><b>₹${c.r}</b><br><span class="mut">${c.retailCity}</span></td>
+          <td><span class="pill-num">${sharePct}%</span></td>
+          <td class="${cls}">${arr} ${Math.abs(c.chg)}%</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function renderShareInspector(){
+    const d = dict();
+    const c = CROPS[state.selectedCropIdx] || CROPS[0];
+    const farmPct = Math.round((c.v / c.r) * 100);
+    const midCost = c.m - c.v;
+    const midPct = Math.round((midCost / c.r) * 100);
+    const retPct = Math.max(0, 100 - farmPct - midPct);
+    const directNet = Math.round(c.r * 0.72);
+    const directPct = Math.round((directNet / c.r) * 100);
+    const gainPerKg = directNet - c.v;
+
+    document.getElementById("shareInspector").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <b>${d.share_title}</b>
+          <div class="mut">${state.lowData ? "" : c.emoji + " "}${cropName(c)} · ${c.retailCity}: <b>${inr(c.r)}/kg</b></div>
+        </div>
+        <span class="pill-num">+${inr(gainPerKg)}/kg ${d.more_than_farm}</span>
+      </div>
+      <div class="share-bar" aria-label="Retail price split">
+        <div class="sb-farm" style="width:${farmPct}%"></div>
+        <div class="sb-mid" style="width:${midPct}%"></div>
+        <div class="sb-ret" style="width:${retPct}%"></div>
+      </div>
+      <div class="legend">
+        <span class="lg-item"><span class="lg-sw sb-farm"></span> ${d.share_farm_lbl}: <b>${inr(c.v)} (${farmPct}%)</b></span>
+        <span class="lg-item"><span class="lg-sw sb-mid"></span> ${d.share_mid_lbl}: <b>${inr(midCost)} (${midPct}%)</b></span>
+        <span class="lg-item"><span class="lg-sw sb-ret"></span> ${d.share_ret_lbl}: <b>${inr(c.r - c.m)} (${retPct}%)</b></span>
+      </div>
+      <div class="res" style="margin-top:10px;padding:10px 12px">
+        ${d.share_direct_note} <b>${farmPct}% (${inr(c.v)}/kg)</b> → <b>${directPct}% (${inr(directNet)}/kg)</b>.
+      </div>
+    `;
+  }
+
+  function populateDropdowns(){
+    const prevCrop = document.getElementById("crop").value || "0";
+    const prevFc = document.getElementById("fc").value || "0";
+    document.getElementById("crop").innerHTML = CROPS.map((c,i) => `<option value="${i}">${state.lowData ? "" : c.emoji + " "}${cropName(c)} (${c.origin})</option>`).join("");
+    document.getElementById("fc").innerHTML = CROPS.map((c,i) => `<option value="${i}">${state.lowData ? "" : c.emoji + " "}${cropName(c)}</option>`).join("");
+    document.getElementById("crop").value = prevCrop;
+    document.getElementById("fc").value = prevFc;
+
+    const corOpts = BASE_CORRIDORS.map(c => `<option value="${c.id}">[${c.terrain}] ${c.name}</option>`).join("");
+    const prevCalcCor = document.getElementById("corridorCalc").value || BASE_CORRIDORS[0].id;
+    const prevRr = document.getElementById("rr").value || BASE_CORRIDORS[0].id;
+    const prevFcor = document.getElementById("fcor").value || BASE_CORRIDORS[0].id;
+    document.getElementById("corridorCalc").innerHTML = corOpts;
+    document.getElementById("rr").innerHTML = corOpts;
+    document.getElementById("fcor").innerHTML = corOpts;
+    document.getElementById("corridorCalc").value = prevCalcCor;
+    document.getElementById("rr").value = prevRr;
+    document.getElementById("fcor").value = prevFcor;
+
+    if (!document.getElementById("fd").options.length){
+      document.getElementById("fd").innerHTML = DISTRICTS.map(d => `<option>${d}</option>`).join("");
+      document.getElementById("fd").value = "Ukhrul";
+      document.getElementById("qtyPresets").innerHTML = [100,200,500,1000].map(q =>
+        `<button type="button" class="chip" data-qp="${q}">${q} kg</button>`
+      ).join("");
+    }
+  }
+
+  function computeProfit(){
+    const d = dict();
+    const crop = CROPS[+document.getElementById("crop").value || 0] || CROPS[0];
+    const qty = Math.max(1, parseInt(document.getElementById("qty").value, 10) || 100);
+    const cor = getCorridors().find(c => c.id === document.getElementById("corridorCalc").value) || getCorridors()[0];
+    const roadSel = document.getElementById("road").value;
+    const effStatus = roadSel === "live" ? cor.status : roadSel;
+    const rm = ROAD_META[effStatus] || ROAD_META.OPEN;
+    const veh = parseFloat(document.getElementById("veh").value) || 1.0;
+
+    const isHill = cor.terrain === "HILL";
+    const terrainMult = isHill ? 1.55 : 1.0;
+    const feederCost = Math.round(cor.feederFee * veh * qty);
+    const localDist = Math.max(15, cor.distKm);
+    const cityDist = localDist + 380;
+
+    const farm = { name:d.farmgate, rate:crop.v, dist:0, gross:crop.v*qty, tr:0, sp:0, fee:0, net:crop.v*qty };
+
+    const mGross = crop.m * qty;
+    const mTr = Math.max(qty, Math.round(rm.ratePer100 * (localDist / 100) * terrainMult * veh * qty)) + feederCost;
+    const mSp = Math.round(mGross * ((rm.spoil + (isHill && effStatus !== "OPEN" ? 3 : 0)) / 100));
+    const mFee = Math.round(mGross * 0.025);
+    const mandi = { name:crop.mandi, rate:crop.m, dist:localDist, gross:mGross, tr:mTr, sp:mSp, fee:mFee, net:mGross - mTr - mSp - mFee };
+
+    const directRate = Math.round(crop.r * 0.72);
+    const dGross = directRate * qty;
+    const dTr = Math.round(mTr * 1.15);
+    const dSp = Math.round(dGross * (rm.spoil / 100));
+    const directShop = { name:`${d.direct_retail} (₹${directRate}/kg)`, rate:directRate, dist:localDist + 20, gross:dGross, tr:dTr, sp:dSp, fee:0, net:dGross - dTr - dSp };
+
+    const cGross = crop.c * qty;
+    const cTr = Math.max(qty * 2, Math.round(rm.ratePer100 * (cityDist / 100) * (isHill ? 1.25 : 1.0) * veh * qty)) + feederCost;
+    const cSp = Math.round(cGross * (Math.min(40, rm.spoil * 1.45) / 100));
+    const cFee = Math.round(cGross * 0.025);
+    const city = { name:crop.city, rate:crop.c, dist:cityDist, gross:cGross, tr:cTr, sp:cSp, fee:cFee, net:cGross - cTr - cSp - cFee };
+
+    const valleyBaselineTr = Math.max(qty, Math.round(ROAD_META.OPEN.ratePer100 * (52 / 100) * veh * qty));
+    const outcomes = [farm, mandi, directShop, city];
+    const best = outcomes.reduce((a,b) => b.net > a.net ? b : a, outcomes[0]);
+    return { crop, qty, cor, rm, effStatus, isHill, feederCost, mTr, valleyBaselineTr, outcomes, best, gain: best.net - farm.net };
+  }
+
+  function renderProfit(){
+    const d = dict();
+    const res = computeProfit();
+    const rLbl = roadLabel(res.rm);
+    const trTag = res.isHill ? d.hill_tag : d.valley_tag;
+    const hillExtra = Math.max(0, res.mTr - res.valleyBaselineTr);
+
+    document.getElementById("out").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <div class="mut">${d.best_market} · ${trTag} · ${rLbl}</div>
+          <b style="font-size:18px;color:var(--g)">${res.best.name}</b>
+        </div>
+        <b style="font-size:22px;color:var(--g)">${inr(res.best.net)}</b>
+      </div>
+      <div class="mut">+${inr(res.gain)} ${d.more_than_farm} · ${d.after_spoil}</div>
+      ${res.outcomes.map(o => `
+        <div class="outcome-box ${o.name === res.best.name ? "best" : ""}">
+          <div style="display:flex;justify-content:space-between">
+            <b>${o.name} <span class="mut">(₹${o.rate}/kg · ${o.dist} km)</span></b>
+            <b>${inr(o.net)}</b>
+          </div>
+          <div class="mut">${d.gross} ${inr(o.gross)} · ${d.transport} -${inr(o.tr)} · ${d.spoilage} -${inr(o.sp)}${o.fee ? ` · ${d.mandi_fee} -${inr(o.fee)}` : ""}</div>
+        </div>
+      `).join("")}
+    `;
+
+    document.getElementById("hillValleyNote").innerHTML = `
+      <b style="font-size:13px">${d.hv_title}</b>
+      <div class="mut" style="margin-top:4px">
+        ${res.isHill
+          ? `${res.cor.name}: Hill feeder + steep freight adds <b>+${inr(hillExtra)}</b> (${inr(res.mTr)} total) vs. Imphal Valley route (~${inr(res.valleyBaselineTr)}). Pooling a shared 407 truck cuts freight by ~38%.`
+          : `${res.cor.name}: Flat valley highway keeps freight low at <b>${inr(res.mTr)}</b> with minimal feeder delay.`}
+      </div>
+    `;
+  }
+
+  function renderSavedCalcs(){
+    const d = dict();
+    const wrap = document.getElementById("savedCalcs");
+    if (!state.savedCalcs.length){
+      wrap.innerHTML = `<div class="mut">${d.saved_empty}</div>`;
+      return;
+    }
+    wrap.innerHTML = `<b style="font-size:13px">${d.saved_hdr}</b>` + state.savedCalcs.map((c,idx) => `
+      <div class="saved-item">
+        <div><b>${c.crop} · ${c.qty} kg</b><div class="mut">${c.best} (${c.cor})</div></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <b style="color:var(--g)">${inr(c.net)}</b>
+          <button type="button" class="btn-danger" data-delcalc="${idx}">✕</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderRoads(){
+    const d = dict();
+    const cors = getCorridors().filter(c => state.terrainFilter === "ALL" || c.terrain === state.terrainFilter);
+    document.getElementById("roadList").innerHTML = cors.map(c => {
+      const rm = ROAD_META[c.status] || ROAD_META.OPEN;
+      const rLbl = roadLabel(rm);
+      const tLbl = c.terrain === "HILL" ? d.hill_tag : d.valley_tag;
+      return `
+        <div class="road-row">
+          <div>
+            <b>${c.name}</b> <span class="tag t-hill">${tLbl}</span>
+            <div class="mut">${c.scope} · ${c.note} · ${c.distKm} km</div>
+          </div>
+          <div style="text-align:right;flex:none">
+            <span class="tag ${rm.cls}">${rLbl}</span>
+            <div class="mut">${c.updated}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function updatePriceHint(){
+    const crop = CROPS[+document.getElementById("fc").value || 0] || CROPS[0];
+    const p = parseInt(document.getElementById("fp").value, 10) || 0;
+    const el = document.getElementById("priceHint");
+    if (!p){ el.textContent = `Mandi Modal: ₹${crop.m}/kg · Retail: ₹${crop.r}/kg`; return; }
+    const share = Math.round((p / crop.r) * 100);
+    const d = crop.m - p;
+    if (state.lang === "MNI"){
+      el.textContent = d >= 0
+        ? `ꯃꯟꯗꯤ ꯃꯣꯗꯦꯜ (₹${crop.m}/kg) ꯗꯒꯤ ₹${d} ꯍꯟꯊꯩ · ꯔꯤꯇꯦꯜ (₹${crop.r}/kg) ꯒꯤ ${share}%`
+        : `ꯃꯟꯗꯤ ꯃꯣꯗꯦꯜ (₹${crop.m}/kg) ꯗꯒꯤ ₹${-d} ꯍꯦꯜꯂꯤ · ꯔꯤꯇꯦꯜ (₹${crop.r}/kg) ꯒꯤ ${share}%`;
+    } else if (state.lang === "ROM"){
+      el.textContent = d >= 0
+        ? `Mandi Modal (₹${crop.m}/kg) dagi ₹${d} nemmi · Retail (₹${crop.r}/kg) gi ${share}%`
+        : `Mandi Modal (₹${crop.m}/kg) dagi ₹${-d} helli · Retail (₹${crop.r}/kg) gi ${share}%`;
+    } else {
+      el.textContent = d >= 0
+        ? `₹${d}/kg below Mandi Modal (₹${crop.m}/kg) · ${share}% of Retail (₹${crop.r}/kg)`
+        : `₹${-d}/kg above Mandi Modal (₹${crop.m}/kg) · ${share}% of Retail (₹${crop.r}/kg)`;
+    }
+  }
+
+  let activeDeal = null;
+  function openDealModal(id){
+    const item = getAllListings().find(x => x.id === id);
+    if (!item) return;
+    activeDeal = item;
+    const rm = ROAD_META[item.roadStatus] || ROAD_META.OPEN;
+    const rLbl = roadLabel(rm);
+    const trLbl = item.terrain === "HILL" ? dict().hill_tag : dict().valley_tag;
+    document.getElementById("dealTitle").textContent = `${state.lowData ? "" : item.emoji + " "}${itemCropName(item)}`;
+    document.getElementById("dealMeta").textContent = `${item.farmer} · ${item.village}, ${item.district} · Max ${item.qty} kg`;
+    document.getElementById("dealBadges").innerHTML = `<span class="tag ${rm.cls}">${rLbl}</span> <span class="tag t-hill">${trLbl}</span> <span class="tag t-v">${item.corridorName}</span>`;
+    const dq = document.getElementById("dealQty");
+    dq.max = item.qty;
+    dq.value = Math.min(100, item.qty);
+    updateDealSummary();
+    document.getElementById("dealModal").classList.add("open");
+  }
+
+  function updateDealSummary(){
+    if (!activeDeal) return;
+    const d = dict();
+    const q = Math.max(1, Math.min(activeDeal.qty, parseInt(document.getElementById("dealQty").value, 10) || 1));
+    const total = q * activeDeal.price;
+    document.getElementById("dealSummary").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>${d.deal_total}</span>
+        <b style="font-size:20px;color:var(--g)">${inr(total)}</b>
+      </div>
+      <div class="mut">${q} kg × ₹${activeDeal.price}/kg · ${activeDeal.corridorName}</div>
+    `;
+    const msg = `KhetiMarket: Hello ${activeDeal.farmer}, I saw your ${activeDeal.crop} (${activeDeal.qty} kg at ₹${activeDeal.price}/kg in ${activeDeal.village}, ${activeDeal.district}). I want to order ${q} kg (est. ${inr(total)}).`;
+    const ph = (activeDeal.phone || "").replace(/\D/g, "");
+    const waNum = ph.length === 10 ? "91" + ph : ph;
+    document.getElementById("waLink").href = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    const cl = document.getElementById("callLink");
+    const sl = document.getElementById("smsLink");
+    if (ph.length >= 10){
+      cl.style.display = "inline-flex"; cl.href = `tel:${ph}`;
+      sl.style.display = "inline-flex"; sl.href = `sms:${ph}?body=${encodeURIComponent(msg)}`;
+    } else {
+      cl.style.display = "none";
+      sl.href = `sms:?body=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    persist();
+    applyThemeAndLang();
+  });
+
+  document.getElementById("liteBtn").addEventListener("click", () => {
+    state.lowData = !state.lowData;
+    persist();
+    applyThemeAndLang();
+    populateDropdowns();
+    renderPriceBoard();
+    renderShareInspector();
+    renderListings();
+  });
+
+  document.getElementById("langBtn").addEventListener("click", () => {
+    state.lang = state.lang === "EN" ? "MNI" : (state.lang === "MNI" ? "ROM" : "EN");
+    persist();
+    applyThemeAndLang();
+    populateDropdowns();
+    renderStats();
+    renderChips();
+    renderListings();
+    renderPriceBoard();
+    renderShareInspector();
+    renderProfit();
+    renderSavedCalcs();
+    renderRoads();
+    updatePriceHint();
+  });
+
+  function openWhatsAppText(txt){
+    const url = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  document.getElementById("waBoardBtn").addEventListener("click", () => {
+    const lines = CROPS.slice(0, 6).map(c => `• ${cropName(c)}: Farm ₹${c.v} | Modal ₹${c.m} | Retail ₹${c.r}/kg (${Math.round(c.v/c.r*100)}% share)`);
+    const roads = getCorridors().map(c => `${c.name}: ${c.status}`).join(" | ");
+    openWhatsAppText(`KhetiMarket Manipur Today:\n${lines.join("\n")}\n\nRoads: ${roads}`);
+  });
+
+  document.getElementById("waCalcBtn").addEventListener("click", () => {
+    const res = computeProfit();
+    openWhatsAppText(`KhetiMarket Calc: ${res.qty}kg ${cropName(res.crop)} via ${res.cor.name} (${res.effStatus}) -> Best: ${res.best.name} Net ${inr(res.best.net)} (+${inr(res.gain)} vs farmgate).`);
+  });
+
+  document.getElementById("waDraftBtn").addEventListener("click", () => {
+    const crop = CROPS[+document.getElementById("fc").value || 0] || CROPS[0];
+    const qty = document.getElementById("fq").value || "150";
+    const price = document.getElementById("fp").value || crop.v;
+    const village = document.getElementById("fv").value.trim() || "Manipur";
+    const district = document.getElementById("fd").value;
+    const ph = document.getElementById("fph").value.trim();
+    openWhatsAppText(`KhetiMarket Direct Harvest:\n${cropName(crop)} — ${qty} kg @ ₹${price}/kg\nLocation: ${village}, ${district}\nMandi Modal: ₹${crop.m}/kg | Retail: ₹${crop.r}/kg${ph ? `\nCall/WhatsApp: ${ph}` : ""}`);
+  });
+
+  document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderListings(); });
+
+  document.getElementById("chips").addEventListener("click", e => {
+    const c = e.target.getAttribute("data-cat");
+    if (!c) return;
+    state.cat = c;
+    renderChips();
+    renderListings();
+  });
+
+  document.getElementById("roadChips").addEventListener("click", e => {
+    const r = e.target.getAttribute("data-rf");
+    if (!r) return;
+    state.roadFilter = r;
+    renderChips();
+    renderListings();
+  });
+
+  document.getElementById("terrainChips").addEventListener("click", e => {
+    const t = e.target.getAttribute("data-tf");
+    if (!t) return;
+    state.terrainFilter = t;
+    renderChips();
+    renderRoads();
+  });
+
+  document.getElementById("sortSel").addEventListener("change", e => { state.sort = e.target.value; renderListings(); });
+
+  document.getElementById("list").addEventListener("click", e => {
+    const dealId = e.target.getAttribute("data-deal");
+    const soldId = e.target.getAttribute("data-sold");
+    const delId = e.target.getAttribute("data-del");
+    if (dealId) openDealModal(dealId);
+    else if (soldId){
+      state.userListings = state.userListings.map(x => x.id === soldId ? { ...x, sold: !x.sold } : x);
+      persist(); renderListings(); renderStats();
+    } else if (delId){
+      state.userListings = state.userListings.filter(x => x.id !== delId);
+      persist(); renderListings(); renderStats();
+    }
+  });
+
+  document.getElementById("priceBody").addEventListener("click", e => {
+    const row = e.target.closest("tr[data-pick]");
+    if (!row) return;
+    const idx = parseInt(row.getAttribute("data-pick"), 10) || 0;
+    state.selectedCropIdx = idx;
+    document.getElementById("crop").value = String(idx);
+    renderPriceBoard();
+    renderShareInspector();
+    renderProfit();
+    document.getElementById("shareInspector").scrollIntoView({ behavior:"smooth" });
+  });
+
+  ["crop","qty","corridorCalc","road","veh"].forEach(id => {
+    document.getElementById(id).addEventListener("input", renderProfit);
+    document.getElementById(id).addEventListener("change", renderProfit);
+  });
+
+  document.getElementById("qtyPresets").addEventListener("click", e => {
+    const q = e.target.getAttribute("data-qp");
+    if (!q) return;
+    document.getElementById("qty").value = q;
+    renderProfit();
+  });
+
+  document.getElementById("saveCalcBtn").addEventListener("click", () => {
+    const res = computeProfit();
+    state.savedCalcs.unshift({ crop:cropName(res.crop), qty:res.qty, cor:res.cor.name, best:res.best.name, net:res.best.net });
+    state.savedCalcs = state.savedCalcs.slice(0, 8);
+    persist();
+    renderSavedCalcs();
+  });
+
+  document.getElementById("savedCalcs").addEventListener("click", e => {
+    const i = e.target.getAttribute("data-delcalc");
+    if (i === null) return;
+    state.savedCalcs.splice(parseInt(i, 10), 1);
+    persist();
+    renderSavedCalcs();
+  });
+
+  document.getElementById("rb").addEventListener("click", () => {
+    const d = dict();
+    const id = document.getElementById("rr").value;
+    const status = document.getElementById("rs").value;
+    const note = document.getElementById("rnote").value.trim() || roadLabel(ROAD_META[status]);
+    state.roadOverrides[id] = { status, note };
+    persist();
+    renderRoads();
+    renderListings();
+    renderProfit();
+    renderStats();
+    document.getElementById("rnote").value = "";
+    document.getElementById("rm").textContent = d.updated_msg;
+    setTimeout(() => { document.getElementById("rm").textContent = ""; }, 2500);
+  });
+
+  document.getElementById("fc").addEventListener("change", () => {
+    const c = CROPS[+document.getElementById("fc").value || 0] || CROPS[0];
+    document.getElementById("fp").value = c.v;
+    updatePriceHint();
+  });
+  document.getElementById("fp").addEventListener("input", updatePriceHint);
+
+  document.getElementById("fb").addEventListener("click", () => {
+    const d = dict();
+    const crop = CROPS[+document.getElementById("fc").value || 0] || CROPS[0];
+    const qty = parseInt(document.getElementById("fq").value, 10);
+    const price = parseInt(document.getElementById("fp").value, 10);
+    const village = document.getElementById("fv").value.trim();
+    const district = document.getElementById("fd").value;
+    const corridorId = document.getElementById("fcor").value;
+    const phone = document.getElementById("fph").value.trim();
+    const notes = document.getElementById("fnt").value.trim();
+    const err = document.getElementById("formErr");
+
+    if (!qty || qty < 1 || qty > 100000){ err.textContent = d.err_qty; return; }
+    if (!price || price < 1 || price > 20000){ err.textContent = d.err_price; return; }
+    if (village.length < 2){ err.textContent = d.err_village; return; }
+    err.textContent = "";
+
+    state.userListings.unshift({
+      id: "u_" + Date.now(),
+      crop: crop.name,
+      cropMni: crop.nameMni,
+      cropRom: crop.nameRom,
+      cat: crop.cat,
+      emoji: crop.emoji,
+      qty,
+      price,
+      village,
+      district,
+      corridorId,
+      farmer: state.lang === "MNI" ? "ꯅꯍꯥꯛ (ꯂꯧꯃꯤ)" : (state.lang === "ROM" ? "Nahak (Loumi)" : "You (Farmer)"),
+      phone,
+      notes,
+      verified: true,
+      mine: true,
+      sold: false
+    });
+    state.cat = "All";
+    state.roadFilter = "ALL";
+    persist();
+    renderChips();
+    renderListings();
+    renderStats();
+    document.getElementById("fv").value = "";
+    document.getElementById("fnt").value = "";
+    document.getElementById("fm").textContent = d.published_msg;
+    document.getElementById("browse").scrollIntoView({ behavior:"smooth" });
+  });
+
+  document.getElementById("dealQty").addEventListener("input", updateDealSummary);
+  document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("dealModal").classList.remove("open"));
+  document.getElementById("dealModal").addEventListener("click", e => { if (e.target.id === "dealModal") e.target.classList.remove("open"); });
+
+  populateDropdowns();
+  applyThemeAndLang();
+  renderStats();
+  renderChips();
+  renderListings();
+  renderPriceBoard();
+  renderShareInspector();
+  renderProfit();
+  renderSavedCalcs();
+  renderRoads();
+  updatePriceHint();
+})();
+</script>
+</body>
+</html>

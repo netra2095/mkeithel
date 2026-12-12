@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Kangleipak Keithel — Manipur Roads &amp; Mandi Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="siteHeader"></header>
+
+<main>
+  <div class="h2-row" style="margin-top:8px">
+    <span class="ico-pill" data-ico="road"></span>
+    <h2 data-i18n="h_roads">Manipur hill &amp; valley road disruptions</h2>
+  </div>
+  <div class="toolbar">
+    <div class="chips" id="terrainChips"></div>
+    <button type="button" class="btn-outline" id="resetRoadsBtn" style="display:none"><span data-ico="refresh"></span> <span data-i18n="reset_roads">Reset defaults</span></button>
+  </div>
+  <div class="two">
+    <div class="card" id="roadList"></div>
+    <div class="card">
+      <div class="tip-hdr"><span class="ico-pill" data-ico="edit"></span><b data-i18n="road_rep_title">Report a road update</b></div>
+      <label for="rr" data-i18n="lbl_corridor_short">Corridor</label>
+      <select id="rr"></select>
+      <label for="rs" data-i18n="lbl_status">Status</label>
+      <select id="rs">
+        <option value="OPEN" data-i18n="rs_open">Open / Smooth traffic</option>
+        <option value="SLOW" data-i18n="rs_slow">Slow / Single-lane convoy</option>
+        <option value="BLOCKED" data-i18n="rs_blocked">Blocked / Landslide / Bandh</option>
+      </select>
+      <label for="rnote" data-i18n="lbl_rnote">Short note</label>
+      <input id="rnote" data-i18n-ph="rnote_ph" placeholder="e.g. Single-lane convoy near Noney bridge">
+      <p style="margin:12px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn-green" id="rb"><span data-ico="edit"></span> <span data-i18n="road_btn">Update road status</span></button>
+        <span class="ok-msg" id="rm"></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="h2-row">
+    <span class="ico-pill" data-ico="book"></span>
+    <h2 id="mandi-guide" data-i18n="h_guide">Plain guide: “Modal Price” &amp; how a mandi works</h2>
+  </div>
+  <div class="two">
+    <div class="card tip">
+      <b style="font-size:17px" data-i18n="modal_title">What does “Modal Price” mean?</b>
+      <p class="mut" style="margin:8px 0" data-i18n="modal_body">
+        A mandi reports three prices every day: Minimum (lowest damaged/late lot), Maximum (top graded lot), and Modal (the single price at which most sacks actually sold).
+      </p>
+      <div class="res" style="margin-top:8px">
+        <div style="font-weight:700;font-size:13px" data-i18n="modal_ex_title">Example: 10 sacks of Hathei Chilli at Imphal Mandi</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <span class="tag t-bl" data-i18n="modal_min">2 sacks @ ₹285 (Min)</span>
+          <span class="tag t-ok" data-i18n="modal_mod">6 sacks @ ₹320 (Modal ✓)</span>
+          <span class="tag t-v" data-i18n="modal_max">2 sacks @ ₹355 (Max)</span>
+        </div>
+        <div class="mut" style="margin-top:8px" data-i18n="modal_why">
+          Always benchmark your deal against the Modal price (₹320/kg) — not a rare Max price or a lowball middleman offer.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <b style="font-size:17px" data-i18n="mandi_how_t">How a Manipur / Indian Mandi works in 4 steps</b>
+      <div style="margin-top:10px;display:grid;gap:10px">
+        <div><span class="step-num">1</span><b data-i18n="ms1_t">Gate entry &amp; grading</b><div class="mut" data-i18n="ms1_b">Your sacks are weighed and separated by moisture, size, and grade before buyers inspect them.</div></div>
+        <div><span class="step-num">2</span><b data-i18n="ms2_t">Open bidding / negotiation</b><div class="mut" data-i18n="ms2_b">Commission agents (arhatiyas) and shop buyers bid per kg; the most repeated winning bid becomes today’s Modal Price.</div></div>
+        <div><span class="step-num">3</span><b data-i18n="ms3_t">Mandi fees &amp; unloading</b><div class="mut" data-i18n="ms3_b">Expect ~2–4% for market fee, weighing, and hamali (loading). Confirm who pays before unloading.</div></div>
+        <div><span class="step-num">4</span><b data-i18n="ms4_t">Why direct sales earn more</b><div class="mut" data-i18n="ms4_b">Selling straight to hotels, retail shops, or grouped buyers skips 2 middleman markups and captures 60–75% of retail price.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h2-row">
+    <span class="ico-pill" data-ico="star"></span>
+    <h2 id="tips" data-i18n="h_tips">Sell smarter: marketing tips</h2>
+  </div>
+  <div class="grid">
+    <div class="card tip"><div class="tip-hdr"><span class="ico-pill" data-ico="check"></span><b data-i18n="tip1_t">Grade your produce</b></div><div class="mut" data-i18n="tip1_b">Separate GI Grade-A Hathei chillies or Tamenglong oranges by size. Graded lots earn 15–25% more.</div></div>
+    <div class="card tip"><div class="tip-hdr"><span class="ico-pill" data-ico="box"></span><b data-i18n="tip2_t">Pack to protect</b></div><div class="mut" data-i18n="tip2_b">Use ventilated plastic crates for Mao tomatoes and Andro pineapples instead of tight sacks to cut transit spoilage.</div></div>
+    <div class="card tip"><div class="tip-hdr"><span class="ico-pill" data-ico="clock"></span><b data-i18n="tip3_t">Time your harvest</b></div><div class="mut" data-i18n="tip3_b">Harvest early morning so loads cross NH-2, NH-37, or NH-202 before midday heat and reach Imphal mandis fresh.</div></div>
+    <div class="card tip"><div class="tip-hdr"><span class="ico-pill" data-ico="users"></span><b data-i18n="tip4_t">Sell in groups</b></div><div class="mut" data-i18n="tip4_b">Pool Chak-Hao rice sacks or ginger bags with nearby farmers to fill a shared 407 truck and cut hill freight cost by 38%.</div></div>
+  </div>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<script src="shared.js"></script>
+<script>
+(function(){
+  let terrainFilter = "ALL";
+
+  function populate(){
+    const prev = document.getElementById("rr").value || KM.BASE_CORRIDORS[0].id;
+    document.getElementById("rr").innerHTML = KM.BASE_CORRIDORS.map(c => `<option value="${c.id}">[${c.terrain}] ${KM.esc(c.name)}</option>`).join("");
+    document.getElementById("rr").value = prev;
+  }
+
+  function renderChips(){
+    const d = KM.dict(), tf = [["ALL",d.tr_ALL],["HILL",d.tr_HILL],["VALLEY",d.tr_VALLEY]];
+    document.getElementById("terrainChips").innerHTML = tf.map(([k,lbl]) =>
+      `<button type="button" class="chip ${terrainFilter===k?"on":""}" data-tf="${k}">${KM.esc(lbl)}</button>`
+    ).join("");
+    const hasCustom = Object.keys(KM.state.roadOverrides || {}).length > 0;
+    document.getElementById("resetRoadsBtn").style.display = hasCustom ? "inline-flex" : "none";
+  }
+
+  function renderRoads(){
+    const d = KM.dict();
+    const cors = KM.getCorridors().filter(c => terrainFilter === "ALL" || c.terrain === terrainFilter);
+    document.getElementById("roadList").innerHTML = cors.map(c => {
+      const rm = KM.ROAD_META[c.status] || KM.ROAD_META.OPEN, tLbl = c.terrain === "HILL" ? d.hill_tag : d.valley_tag;
+      return `
+        <div class="road-row">
+          <div>
+            <b>${KM.esc(c.name)}</b> <span class="tag t-hill">${KM.icon(c.terrain==="HILL"?"mountain":"leaf")} ${KM.esc(tLbl)}</span>
+            <div class="mut">${KM.esc(c.scope)} · ${KM.esc(c.note)} · ${c.distKm} km</div>
+          </div>
+          <div style="text-align:right;flex:none">
+            <span class="tag ${rm.cls}">${KM.esc(KM.roadLabel(rm))}</span>
+            <div class="mut">${KM.esc(c.updated)}</div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function refresh(){ populate(); renderChips(); renderRoads(); }
+  KM.initShell("roads", refresh);
+  refresh();
+
+  document.getElementById("terrainChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-tf]");
+    if (btn){ terrainFilter = btn.getAttribute("data-tf"); renderChips(); renderRoads(); }
+  });
+  document.getElementById("resetRoadsBtn").addEventListener("click", () => {
+    KM.state.roadOverrides = {};
+    KM.persist();
+    refresh();
+  });
+  document.getElementById("rb").addEventListener("click", () => {
+    const id = document.getElementById("rr").value, status = document.getElementById("rs").value;
+    const note = document.getElementById("rnote").value.trim() || KM.roadLabel(KM.ROAD_META[status]);
+    KM.state.roadOverrides[id] = { status, note };
+    KM.persist(); refresh();
+    document.getElementById("rnote").value = "";
+    document.getElementById("rm").textContent = KM.dict().updated_msg;
+    setTimeout(() => { document.getElementById("rm").textContent = ""; }, 2500);
+  });
+})();
+</script>
+</body>
+</html>
